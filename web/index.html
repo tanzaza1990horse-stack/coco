@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lumi · 英语冒险乐园（演示）</title>
+  <meta name="description" content="Lumi 是一个游戏化儿童英语学习演示网站：每日颜色冒险、主题课程、每日单词、字母小游戏和星星奖励。所有进度仅保存在本机浏览器。">
+  <meta name="theme-color" content="#FFF5E6">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <div class="app">
+    <!-- ============ 侧栏导航 ============ -->
+    <aside class="sidebar" aria-label="学习区块导航">
+      <a class="logo" href="#top" aria-label="Lumi 回到顶部">
+        <span class="logo-mark" aria-hidden="true">L</span>
+      </a>
+      <nav class="side-nav" aria-label="页面区块">
+        <ul>
+          <li><a href="#adventure" data-nav="adventure" aria-current="true"><span class="nav-ico" aria-hidden="true">🏠</span><span class="nav-label">冒险</span></a></li>
+          <li><a href="#courses" data-nav="courses"><span class="nav-ico" aria-hidden="true">📚</span><span class="nav-label">课程</span></a></li>
+          <li><a href="#word" data-nav="word"><span class="nav-ico" aria-hidden="true">🍎</span><span class="nav-label">单词</span></a></li>
+          <li><a href="#games" data-nav="games"><span class="nav-ico" aria-hidden="true">🎮</span><span class="nav-label">游戏</span></a></li>
+          <li><a href="#stars" data-nav="stars"><span class="nav-ico" aria-hidden="true">⭐</span><span class="nav-label">星星</span></a></li>
+        </ul>
+      </nav>
+      <div class="coins" title="演示金币：每颗星星 +5">
+        <span class="coins-count" id="coinCount">248</span>
+        <span class="coins-label">金币</span>
+      </div>
+    </aside>
+
+    <div class="page">
+      <!-- ============ 顶栏 ============ -->
+      <header class="topbar" id="top">
+        <div class="profile">
+          <span class="avatar" aria-hidden="true">🦊</span>
+          <div class="profile-text">
+            <h1>Hi, Mila! <span class="demo-tag">演示账号</span></h1>
+            <p>今天也来学 4 个新单词吧 · Let's learn together</p>
+          </div>
+        </div>
+
+        <ul class="status-chips" aria-label="学习状态">
+          <li class="chip chip-level"><span class="dot dot-orange" aria-hidden="true"></span><span id="levelChip">Level 6 · Sapling</span></li>
+          <li class="chip chip-streak"><span class="dot dot-flame" aria-hidden="true">🔥</span><span><strong id="streakCount">12</strong> 天连续学习</span></li>
+          <li class="chip chip-hearts" aria-label="能量 4 / 5（演示）">
+            <span aria-hidden="true">💗💗💗<span class="heart-empty">💗</span></span>
+          </li>
+        </ul>
+
+        <button class="icon-btn sound-toggle" id="soundToggle" type="button" aria-pressed="true" aria-label="音效：开，点击关闭">
+          <span aria-hidden="true" id="soundIcon">🔊</span>
+        </button>
+
+        <form class="search" role="search" id="searchForm">
+          <label class="sr-only" for="courseSearch">搜索主题课程</label>
+          <span class="search-ico" aria-hidden="true">🔍</span>
+          <input id="courseSearch" type="search" placeholder="搜索课程，如 animals / 天气…" autocomplete="off">
+          <button class="search-clear" id="searchClear" type="button" aria-label="清除搜索" hidden>✕</button>
+        </form>
+      </header>
+
+      <main id="main">
+        <div class="layout">
+          <div class="col-main">
+            <!-- ============ 每日冒险 ============ -->
+            <section class="banner" id="adventure" aria-labelledby="adventureTitle">
+              <div class="banner-copy">
+                <p class="eyebrow">Today's Adventure · 每日冒险</p>
+                <h2 id="adventureTitle">Let's play with <em>colors!</em></h2>
+                <p class="banner-sub">Lumi 发现了一座彩虹花园 🌈 —— 帮它认出 6 种颜色，赢取闪亮的金色星星。</p>
+                <button class="btn btn-plum" id="startAdventure" type="button">
+                  <span class="btn-play" aria-hidden="true">▶</span>
+                  <span id="startAdventureLabel">开始冒险</span>
+                </button>
+              </div>
+              <div class="banner-art" aria-hidden="true">
+                <span class="sparkle s1">✦</span>
+                <span class="sparkle s2">✧</span>
+                <span class="sparkle s3">✦</span>
+                <svg class="mascot" viewBox="0 0 200 200" role="img" aria-label="Lumi 吉祥物">
+                  <defs>
+                    <radialGradient id="lumiBody" cx="38%" cy="28%" r="80%">
+                      <stop offset="0%" stop-color="#FFF6CE"/>
+                      <stop offset="55%" stop-color="#FFD166"/>
+                      <stop offset="100%" stop-color="#F5A93B"/>
+                    </radialGradient>
+                  </defs>
+                  <line x1="100" y1="40" x2="100" y2="20" stroke="#E8A33D" stroke-width="5" stroke-linecap="round"/>
+                  <circle cx="100" cy="15" r="9" fill="#5BC8D8"/>
+                  <circle cx="100" cy="114" r="76" fill="url(#lumiBody)"/>
+                  <ellipse cx="68" cy="122" rx="12" ry="8" fill="#F79BB0" opacity=".75"/>
+                  <ellipse cx="132" cy="122" rx="12" ry="8" fill="#F79BB0" opacity=".75"/>
+                  <circle cx="78" cy="102" r="9" fill="#3A2E39"/>
+                  <circle cx="122" cy="102" r="9" fill="#3A2E39"/>
+                  <circle cx="81" cy="99" r="3" fill="#fff"/>
+                  <circle cx="125" cy="99" r="3" fill="#fff"/>
+                  <path d="M84 130 Q100 145 116 130" stroke="#3A2E39" stroke-width="5" fill="none" stroke-linecap="round"/>
+                </svg>
+              </div>
+            </section>
+
+            <!-- ============ 主题课程 ============ -->
+            <section class="courses" id="courses" aria-labelledby="coursesTitle">
+              <div class="section-head">
+                <h2 id="coursesTitle">Continue learning · 继续学习</h2>
+                <button class="link-btn" id="showAllCourses" type="button">全部课程 →</button>
+              </div>
+              <p class="search-status sr-only" id="searchStatus" role="status" aria-live="polite"></p>
+
+              <ul class="course-grid" id="courseGrid">
+                <li data-course="animals">
+                  <button class="course-card card-teal" type="button" data-open-course="animals">
+                    <span class="course-ico" aria-hidden="true">🐝</span>
+                    <span class="course-title">Animals &amp; Nature</span>
+                    <span class="course-zh">动物与自然</span>
+                    <span class="course-meta" data-meta>Unit 3 · 8 of 12 lessons</span>
+                    <span class="progress" role="progressbar" aria-label="动物与自然课程进度" aria-valuemin="0" aria-valuemax="12" aria-valuenow="8"><span class="progress-fill" data-fill></span></span>
+                    <span class="course-foot"><span data-pct>66% complete</span><span class="course-stars" data-stars>+18 ★</span></span>
+                  </button>
+                </li>
+                <li data-course="food">
+                  <button class="course-card card-purple" type="button" data-open-course="food">
+                    <span class="course-ico" aria-hidden="true">🍎</span>
+                    <span class="course-title">Food &amp; Snacks</span>
+                    <span class="course-zh">食物与零食</span>
+                    <span class="course-meta" data-meta>Unit 1 · 4 of 10 lessons</span>
+                    <span class="progress" role="progressbar" aria-label="食物与零食课程进度" aria-valuemin="0" aria-valuemax="10" aria-valuenow="4"><span class="progress-fill" data-fill></span></span>
+                    <span class="course-foot"><span data-pct>40% complete</span><span class="course-stars" data-stars>+12 ★</span></span>
+                  </button>
+                </li>
+                <li data-course="weather">
+                  <button class="course-card card-pink" type="button" data-open-course="weather">
+                    <span class="course-ico" aria-hidden="true">☂️</span>
+                    <span class="course-title">Weather &amp; Seasons</span>
+                    <span class="course-zh">天气与季节</span>
+                    <span class="course-meta" data-meta>Unit 2 · 2 of 8 lessons</span>
+                    <span class="progress" role="progressbar" aria-label="天气与季节课程进度" aria-valuemin="0" aria-valuemax="8" aria-valuenow="2"><span class="progress-fill" data-fill></span></span>
+                    <span class="course-foot"><span data-pct>25% complete</span><span class="course-stars" data-stars>+8 ★</span></span>
+                  </button>
+                </li>
+                <li data-course="sentences">
+                  <button class="course-card card-green" type="button" data-open-course="sentences">
+                    <span class="course-ico" aria-hidden="true">⭐</span>
+                    <span class="course-title">First Sentences</span>
+                    <span class="course-zh">第一个句子</span>
+                    <span class="course-meta" data-meta>New! · Unit 1 starts today</span>
+                    <span class="progress" role="progressbar" aria-label="第一个句子课程进度" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0"><span class="progress-fill" data-fill></span></span>
+                    <span class="course-foot"><span data-pct>Just started</span><span class="course-stars" data-stars>+0 ★</span></span>
+                  </button>
+                </li>
+              </ul>
+
+              <div class="empty-state" id="courseEmpty" hidden>
+                <span aria-hidden="true">🔍</span>
+                <p>没有找到匹配的课程。试试 <strong>animals</strong>、<strong>food</strong>、<strong>天气</strong> 或 <strong>句子</strong>。</p>
+                <button class="btn btn-yellow" id="emptyClear" type="button">显示全部课程</button>
+              </div>
+            </section>
+          </div>
+
+          <div class="col-side">
+            <!-- ============ 每日单词 ============ -->
+            <section class="word-panel" id="word" aria-labelledby="wordTitle">
+              <p class="eyebrow eyebrow-light">Word of the Day · 每日单词</p>
+              <h2 class="word-title" id="wordTitle">Apple</h2>
+              <p class="word-phonetic"><span id="wordPhonetic">/ˈæp.əl/</span> · <span id="wordPos">noun 名词</span> · <span id="wordZh">苹果</span></p>
+
+              <div class="word-scene" id="wordScene" aria-hidden="true">
+                <svg viewBox="0 0 120 120" class="word-art" id="wordArt">
+                  <path d="M60 40 C42 24 18 36 20 62 C22 90 42 106 60 101 C78 106 98 90 100 62 C102 36 78 24 60 40Z" fill="#E85D5D"/>
+                  <path d="M60 38 C60 28 64 21 73 16" stroke="#7A4A22" stroke-width="6" fill="none" stroke-linecap="round"/>
+                  <path d="M73 20 C85 11 96 15 98 24 C88 31 77 29 73 20Z" fill="#4CAF7D"/>
+                  <ellipse cx="43" cy="58" rx="8" ry="13" fill="#fff" opacity=".35" transform="rotate(-18 43 58)"/>
+                </svg>
+                <span class="word-emoji" id="wordEmoji" hidden></span>
+              </div>
+
+              <div class="weekly">
+                <div class="weekly-row"><span>本周单词 This week's words</span><strong><span id="weeklyCount">16</span> / 25</strong></div>
+                <span class="progress progress-dark" role="progressbar" aria-label="本周单词进度" aria-valuemin="0" aria-valuemax="25" aria-valuenow="16" id="weeklyBar"><span class="progress-fill fill-orange" id="weeklyFill"></span></span>
+              </div>
+
+              <p class="pron-hint" id="pronHint" hidden>
+                <strong>发音提示：</strong><span id="pronHintText">AP-uhl · 重音在第一个音节，a 发 /æ/，像“啊”短促有力。</span>
+              </p>
+
+              <div class="word-actions">
+                <button class="btn btn-ghost-light" id="listenWord" type="button">
+                  <span aria-hidden="true" id="listenIcon">🔊</span> 听读 Listen
+                </button>
+                <button class="btn btn-yellow" id="practiceWord" type="button">练习 Practice →</button>
+              </div>
+              <button class="link-btn link-light" id="nextWord" type="button" hidden>下一个单词 Next word →</button>
+            </section>
+
+            <!-- ============ 小游戏 ============ -->
+            <section class="games-row" id="games" aria-label="小游戏">
+              <button class="mini-game mini-orange" id="openLetterHunt" type="button">
+                <span class="mini-text">
+                  <span class="mini-title">Letter Hunt</span>
+                  <span class="mini-sub">字母寻宝 · 5 分钟小游戏</span>
+                </span>
+                <span class="mini-art" aria-hidden="true">
+                  <svg viewBox="0 0 64 64"><text x="8" y="34" font-size="26" font-weight="800" fill="#fff" opacity=".95">A</text><text x="30" y="52" font-size="26" font-weight="800" fill="#FFE9B8">B</text></svg>
+                </span>
+                <span class="mini-play" aria-hidden="true">▶</span>
+              </button>
+              <button class="mini-game mini-teal" id="openSingAlong" type="button">
+                <span class="mini-text">
+                  <span class="mini-title">Sing-along</span>
+                  <span class="mini-sub">一起唱 · 2 首儿歌准备好了</span>
+                </span>
+                <span class="mini-art" aria-hidden="true">
+                  <svg viewBox="0 0 64 64"><path d="M26 14v26a8 8 0 1 1-4-6.9V20l22-6v22a8 8 0 1 1-4-6.9V10L26 14z" fill="#fff" opacity=".95"/></svg>
+                </span>
+                <span class="mini-play" aria-hidden="true">▶</span>
+              </button>
+            </section>
+
+            <!-- ============ 今日星星 ============ -->
+            <section class="stars-panel" id="stars" aria-labelledby="starsTitle">
+              <div class="section-head">
+                <h2 id="starsTitle">Today's stars · 今日星星</h2>
+                <strong class="stars-count"><span id="todayStarCount">3</span> of 5 earned</strong>
+              </div>
+              <div class="star-row" id="starRow" role="img" aria-label="今日已获得 3 颗星星，共 5 颗">
+                <span class="star-slot" data-star>★</span>
+                <span class="star-slot" data-star>★</span>
+                <span class="star-slot" data-star>★</span>
+                <span class="star-slot" data-star>★</span>
+                <span class="star-slot" data-star>★</span>
+              </div>
+              <p class="stars-hint" id="starsHint">再获得 <strong>2</strong> 颗星星，就能解锁宝箱里的 <strong>Rainbow Sticker Pack 彩虹贴纸包</strong>！</p>
+              <div class="sticker-pack" id="stickerPack" hidden>
+                <p class="sticker-title">🎉 已解锁 Rainbow Sticker Pack！</p>
+                <ul class="sticker-row" aria-label="彩虹贴纸">
+                  <li>🌈</li><li>🦄</li><li>🍭</li><li>🎨</li><li>🌟</li><li>🎈</li>
+                </ul>
+              </div>
+              <p class="stars-total">累计星星 <strong id="totalStarCount">40</strong> 颗 · 进度仅保存在本机（演示数据）</p>
+            </section>
+          </div>
+        </div>
+      </main>
+
+      <footer class="footer">
+        <p><strong>Lumi</strong> 为演示品牌 · 头像、连续学习与奖励均为演示数据 · 不收集儿童个人信息，无社交、登录或付费 · 所有进度仅存于本机浏览器。</p>
+        <button class="btn btn-reset" id="resetProgress" type="button">↺ 重置演示进度</button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- ============ 通用练习弹窗 ============ -->
+  <dialog class="modal" id="quizDialog" aria-labelledby="quizTitle">
+    <div class="modal-head">
+      <span class="modal-mascot" aria-hidden="true">
+        <svg viewBox="0 0 200 200"><circle cx="100" cy="114" r="76" fill="#FFD166"/><line x1="100" y1="40" x2="100" y2="20" stroke="#E8A33D" stroke-width="5" stroke-linecap="round"/><circle cx="100" cy="15" r="9" fill="#5BC8D8"/><circle cx="78" cy="102" r="9" fill="#3A2E39"/><circle cx="122" cy="102" r="9" fill="#3A2E39"/><path d="M84 130 Q100 145 116 130" stroke="#3A2E39" stroke-width="5" fill="none" stroke-linecap="round"/></svg>
+      </span>
+      <div class="modal-heading">
+        <p class="eyebrow" id="quizKicker">Adventure</p>
+        <h2 id="quizTitle">颜色冒险</h2>
+      </div>
+      <button class="icon-btn modal-close" type="button" data-close aria-label="关闭练习">✕</button>
+    </div>
+
+    <div class="quiz-dots" id="quizDots" aria-hidden="true"></div>
+
+    <div class="quiz-body" id="quizBody">
+      <p class="quiz-prompt" id="quizPrompt"></p>
+      <div class="quiz-visual" id="quizVisual"></div>
+      <div class="quiz-options" id="quizOptions"></div>
+      <p class="quiz-feedback" id="quizFeedback" role="status" aria-live="polite"></p>
+    </div>
+
+    <div class="quiz-result" id="quizResult" hidden>
+      <span class="result-star" aria-hidden="true">⭐</span>
+      <h3 id="resultTitle">太棒了！</h3>
+      <p id="resultText"></p>
+      <div class="result-actions">
+        <button class="btn btn-ghost" type="button" id="quizReplay">再玩一次 ↺</button>
+        <button class="btn btn-plum" type="button" id="quizDone">完成 ✓</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ============ 儿歌弹窗 ============ -->
+  <dialog class="modal modal-song" id="songDialog" aria-labelledby="songDialogTitle">
+    <div class="modal-head">
+      <span class="modal-mascot modal-mascot-teal" aria-hidden="true">🎵</span>
+      <div class="modal-heading">
+        <p class="eyebrow">Sing-along</p>
+        <h2 id="songDialogTitle">一起唱儿歌</h2>
+      </div>
+      <button class="icon-btn modal-close" type="button" data-close aria-label="关闭儿歌">✕</button>
+    </div>
+    <div class="song-tabs" role="tablist" aria-label="选择儿歌" id="songTabs"></div>
+    <ol class="song-lyrics" id="songLyrics"></ol>
+    <p class="pron-hint" id="songHint" hidden>当前设备不支持语音播放。看着歌词，跟着节拍拍手唱出来吧！👏</p>
+    <div class="song-actions">
+      <button class="btn btn-plum" type="button" id="songPlay">▶ 播放朗读</button>
+      <button class="btn btn-ghost" type="button" id="songStop" hidden>■ 停止</button>
+    </div>
+    <p class="song-note">传统儿歌 · 朗读为设备语音演示，不会自动播放</p>
+  </dialog>
+
+  <!-- ============ 重置确认 ============ -->
+  <dialog class="modal modal-confirm" id="confirmDialog" aria-labelledby="confirmTitle">
+    <h2 id="confirmTitle">重置演示进度？</h2>
+    <p>星星、金币、课程进度和贴纸都会回到初始演示状态。此操作只影响本机浏览器，无法撤销。</p>
+    <div class="result-actions">
+      <button class="btn btn-ghost" type="button" data-close>取消</button>
+      <button class="btn btn-danger" type="button" id="confirmReset">确认重置</button>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

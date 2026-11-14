@@ -1,0 +1,14 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "lumi-english",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./web"
+  },
+  "routes": [
+    { "pattern": "coco.skyfluffy.com", "custom_domain": true }
+  ],
+  "observability": {
+    "enabled": true
+  }
+}

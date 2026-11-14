@@ -1,0 +1,22 @@
+# 依赖
+node_modules/
+
+# Cloudflare Wrangler 本地状态 / 构建缓存 / 密钥
+.wrangler/
+.dev.vars
+.dev.vars.*
+.env
+.env.*
+
+# Qoder 设计工作台生成的本地描述符（含部署 ID 与 indexHtml 快照，非源码）
+*.qoder.site
+
+# 编辑器 / 系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# 日志
+*.log
+npm-debug.log*
