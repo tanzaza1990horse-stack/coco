@@ -1,8 +1,8 @@
 {
-  "name": "lumi-english",
+  "name": "coco-orange",
   "version": "1.0.0",
   "private": true,
-  "description": "Lumi 儿童英语学习演示站 · Cloudflare Workers Static Assets",
+  "description": "CoCo Orange 儿童英语学习演示站 · Cloudflare Workers Static Assets",
   "scripts": {
     "deploy": "wrangler deploy",
     "dev": "wrangler dev",

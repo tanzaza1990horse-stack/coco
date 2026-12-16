@@ -1,101 +1,16 @@
 /* ============================================================
-   Lumi · 英语冒险乐园 — 演示站点交互
+   CoCo Orange · 英语冒险乐园 — 演示站点交互
    所有数据均为本机演示数据，保存在 localStorage，不上传任何信息。
    ============================================================ */
 (() => {
   'use strict';
 
-  const STORE_KEY = 'lumi-demo-v1';
+  const STORE_KEY = 'coco-demo-v1';
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+  const emit = (name, detail) => { try { window.dispatchEvent(new CustomEvent(name, { detail })); } catch { /* noop */ } };
 
   /* ---------------- 演示数据 ---------------- */
-  const COURSES = {
-    animals: {
-      title: 'Animals & Nature', zh: '动物与自然', total: 12, unit: 3,
-      keywords: 'animals nature 动物 自然 蜜蜂 鸟 鱼 树 bee bird fish tree',
-      questions: [
-        { emoji: '🐝', answer: 'bee', zh: '蜜蜂', options: ['bee', 'bird', 'fish'] },
-        { emoji: '🐦', answer: 'bird', zh: '鸟', options: ['bee', 'bird', 'cat'] },
-        { emoji: '🐟', answer: 'fish', zh: '鱼', options: ['fish', 'frog', 'bird'] },
-        { emoji: '🌳', answer: 'tree', zh: '树', options: ['flower', 'tree', 'leaf'] },
-      ],
-    },
-    food: {
-      title: 'Food & Snacks', zh: '食物与零食', total: 10, unit: 1,
-      keywords: 'food snacks 食物 零食 苹果 面包 牛奶 饼干 apple bread milk cookie',
-      questions: [
-        { emoji: '🍎', answer: 'apple', zh: '苹果', options: ['apple', 'banana', 'grape'] },
-        { emoji: '🍞', answer: 'bread', zh: '面包', options: ['cake', 'bread', 'rice'] },
-        { emoji: '🥛', answer: 'milk', zh: '牛奶', options: ['milk', 'juice', 'water'] },
-        { emoji: '🍪', answer: 'cookie', zh: '饼干', options: ['cookie', 'candy', 'pie'] },
-      ],
-    },
-    weather: {
-      title: 'Weather & Seasons', zh: '天气与季节', total: 8, unit: 2,
-      keywords: 'weather seasons 天气 季节 雨 太阳 雪 彩虹 rain sun snow rainbow',
-      questions: [
-        { emoji: '🌧️', answer: 'rain', zh: '雨', options: ['rain', 'snow', 'wind'] },
-        { emoji: '☀️', answer: 'sun', zh: '太阳', options: ['moon', 'sun', 'star'] },
-        { emoji: '❄️', answer: 'snow', zh: '雪', options: ['rain', 'cloud', 'snow'] },
-        { emoji: '🌈', answer: 'rainbow', zh: '彩虹', options: ['rainbow', 'cloud', 'sun'] },
-      ],
-    },
-    sentences: {
-      title: 'First Sentences', zh: '第一个句子', total: 6, unit: 1,
-      keywords: 'sentences 句子 你好 谢谢 我喜欢 hello thank you i like',
-      questions: [
-        { emoji: '👋', answer: 'Hello!', zh: '你好！', options: ['Hello!', 'Goodbye!', 'Sorry!'] },
-        { emoji: '🙏', answer: 'Thank you!', zh: '谢谢！', options: ['Thank you!', 'Good night!', 'Hello!'] },
-        { emoji: '❤️', answer: 'I like it!', zh: '我喜欢！', options: ['I like it!', 'I am sad.', 'Run fast!'] },
-        { emoji: '🌙', answer: 'Good night!', zh: '晚安！', options: ['Good morning!', 'Good night!', 'Thank you!'] },
-      ],
-    },
-  };
-
-  const COLOR_QUESTIONS = [
-    { color: '#E85D5D', name: 'red', zh: '红色', options: ['red', 'blue', 'green'] },
-    { color: '#4A90D9', name: 'blue', zh: '蓝色', options: ['yellow', 'blue', 'pink'] },
-    { color: '#FFD166', name: 'yellow', zh: '黄色', options: ['yellow', 'purple', 'red'] },
-    { color: '#4CAF7D', name: 'green', zh: '绿色', options: ['blue', 'orange', 'green'] },
-    { color: '#9B6BE0', name: 'purple', zh: '紫色', options: ['purple', 'green', 'yellow'] },
-    { color: '#FF8A3D', name: 'orange', zh: '橙色', options: ['pink', 'orange', 'blue'] },
-  ];
-
-  const WORDS = [
-    { word: 'Apple', phonetic: '/ˈæp.əl/', pos: 'noun 名词', zh: '苹果', emoji: '🍎', hint: 'AP-uhl · 重音在第一个音节，a 发 /æ/，像“啊”短促有力。', sentence: 'I eat an apple.' },
-    { word: 'Banana', phonetic: '/bəˈnɑː.nə/', pos: 'noun 名词', zh: '香蕉', emoji: '🍌', hint: 'buh-NA-nuh · 重音在中间，三个音节轻轻滑过去。', sentence: 'The banana is yellow.' },
-    { word: 'Sun', phonetic: '/sʌn/', pos: 'noun 名词', zh: '太阳', emoji: '☀️', hint: 'suhn · 一个音节，u 发 /ʌ/，短促像“啊”。', sentence: 'The sun is hot.' },
-    { word: 'Moon', phonetic: '/muːn/', pos: 'noun 名词', zh: '月亮', emoji: '🌙', hint: 'moon · oo 发长音 /uː/，嘴唇圆圆拉长。', sentence: 'The moon is bright.' },
-    { word: 'Fish', phonetic: '/fɪʃ/', pos: 'noun 名词', zh: '鱼', emoji: '🐟', hint: 'fish · sh 发 /ʃ/，像轻轻说“嘘”。', sentence: 'A fish can swim.' },
-    { word: 'Star', phonetic: '/stɑːr/', pos: 'noun 名词', zh: '星星', emoji: '⭐', hint: 'star · ar 发 /ɑːr/，嘴巴张大再卷舌。', sentence: 'I see a star.' },
-  ];
-
-  const SONGS = [
-    {
-      title: 'ABC Song', zh: '字母歌',
-      lines: [
-        'A B C D E F G,',
-        'H I J K L M N O P,',
-        'Q R S T U V,',
-        'W X Y and Z.',
-        'Now I know my ABCs,',
-        'Next time won\'t you sing with me?',
-      ],
-    },
-    {
-      title: 'Twinkle Twinkle', zh: '小星星',
-      lines: [
-        'Twinkle, twinkle, little star,',
-        'How I wonder what you are.',
-        'Up above the world so high,',
-        'Like a diamond in the sky.',
-        'Twinkle, twinkle, little star,',
-        'How I wonder what you are.',
-      ],
-    },
-  ];
-
   const LEVEL_NAMES = ['Seed', 'Sprout', 'Seedling', 'Leaf', 'Branch', 'Sapling', 'Bloom', 'Rainbow Tree'];
 
   /* ---------------- 本地状态 ---------------- */
@@ -105,23 +20,14 @@
   };
 
   const seedState = () => ({
-    coins: 248,
+    coins: 30,
     totalStars: 40,
     todayStars: 3,
     today: todayKey(),
     streak: 12,
     lastVisit: todayKey(),
-    weeklyWords: 16,
-    wordIndex: 0,
-    wordPracticed: false,
     soundOn: true,
     stickersUnlocked: false,
-    courses: {
-      animals: { done: 8, stars: 18 },
-      food: { done: 4, stars: 12 },
-      weather: { done: 2, stars: 8 },
-      sentences: { done: 0, stars: 0 },
-    },
   });
 
   let state = load();
@@ -132,7 +38,7 @@
       if (!raw) return seedState();
       const parsed = JSON.parse(raw);
       const base = seedState();
-      const merged = { ...base, ...parsed, courses: { ...base.courses, ...(parsed.courses || {}) } };
+      const merged = { ...base, ...parsed };
       // 新的一天：重置今日星星，更新连续学习
       if (merged.today !== todayKey()) {
         const yesterday = new Date(); yesterday.setDate(yesterday.getDate() - 1);
@@ -140,7 +46,6 @@
         merged.streak = merged.lastVisit === yKey ? merged.streak + 1 : 1;
         merged.todayStars = 0;
         merged.today = todayKey();
-        merged.wordPracticed = false;
       }
       merged.lastVisit = todayKey();
       return merged;
@@ -187,30 +92,13 @@
   };
 
   /* ---------------- 语音朗读（不自动播放） ---------------- */
-  const ttsOK = () => 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined';
-  let speaking = false;
-
-  function speak(text, { rate = 0.85, onEnd } = {}) {
-    if (!ttsOK() || !state.soundOn) return false;
-    try {
-      window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(text);
-      u.lang = 'en-US'; u.rate = rate; u.pitch = 1.05;
-      const voice = window.speechSynthesis.getVoices().find(v => v.lang.startsWith('en'));
-      if (voice) u.voice = voice;
-      u.onend = () => { speaking = false; onEnd && onEnd(); };
-      u.onerror = () => { speaking = false; onEnd && onEnd(true); };
-      speaking = true;
-      window.speechSynthesis.speak(u);
-      return true;
-    } catch {
-      return false;
-    }
+  function speak(text, { context = 'talk', emphasis, onEnd } = {}) {
+    if (!state.soundOn || !window.CoCoVoice) return false;
+    return window.CoCoVoice.speak(text, { context, emphasis, onEnd });
   }
 
   function stopSpeech() {
-    if (ttsOK()) window.speechSynthesis.cancel();
-    speaking = false;
+    if (window.CoCoVoice) window.CoCoVoice.stop();
   }
 
   /* ---------------- 通用 UI 反馈 ---------------- */
@@ -292,60 +180,31 @@
       $('#stickerPack').hidden = !state.stickersUnlocked;
     }
 
-    // 课程进度
-    for (const [id, c] of Object.entries(COURSES)) {
-      const li = $(`#courseGrid li[data-course="${id}"]`);
-      if (!li) continue;
-      const st = state.courses[id];
-      const pct = Math.floor((st.done / c.total) * 100);
-      const complete = st.done >= c.total;
-      $('[data-meta]', li).textContent = complete
-        ? `Unit ${c.unit} · 全部 ${c.total} 课完成 🎉`
-        : `Unit ${c.unit} · ${st.done} of ${c.total} lessons`;
-      $('[data-pct]', li).textContent = complete ? 'Completed! 完成' : (st.done === 0 ? 'Just started' : `${pct}% complete`);
-      $('[data-stars]', li).textContent = `+${st.stars} ★`;
-      const fill = $('[data-fill]', li);
-      fill.style.width = pct + '%';
-      const bar = $('.progress', li);
-      bar.setAttribute('aria-valuenow', st.done);
-      bar.setAttribute('aria-valuetext', `${st.done} / ${c.total} 课，${pct}%`);
-      $('.course-card', li).classList.toggle('is-complete', complete);
-    }
-
-    renderWord();
     save();
   }
 
-  function renderWord() {
-    const w = WORDS[state.wordIndex % WORDS.length];
-    $('#wordTitle').textContent = w.word;
-    $('#wordPhonetic').textContent = w.phonetic;
-    $('#wordPos').textContent = w.pos;
-    $('#wordZh').textContent = w.zh;
-    $('#pronHintText').textContent = w.hint;
-    $('#weeklyCount').textContent = state.weeklyWords;
-    $('#weeklyFill').style.width = (state.weeklyWords / 25 * 100) + '%';
-    $('#weeklyBar').setAttribute('aria-valuenow', state.weeklyWords);
-    $('#nextWord').hidden = !state.wordPracticed;
-
-    const isApple = w.word === 'Apple';
-    $('#wordArt').hidden = !isApple;
-    const emojiEl = $('#wordEmoji');
-    emojiEl.hidden = isApple;
-    emojiEl.textContent = w.emoji;
-    $('#wordScene').style.background = isApple
-      ? 'linear-gradient(140deg, #58B878, #2E8B52)'
-      : 'linear-gradient(140deg, #8F6BE0, #6A48C0)';
+  /* ---------------- 金币钱包（学习赚取 · 照顾消耗） ---------------- */
+  function getCoins() { return state.coins; }
+  function addCoins(n) {
+    state.coins += n;
+    render();
+    emit('coco:coins', { coins: state.coins, delta: n });
+  }
+  function spendCoins(n) {
+    if (state.coins < n) return false;
+    state.coins -= n;
+    render();
+    emit('coco:coins', { coins: state.coins, delta: -n });
+    return true;
   }
 
   /* ---------------- 星星奖励 ---------------- */
   function awardStars(n, sourceEl) {
     state.totalStars += n;
     state.todayStars += n;
-    state.coins += n * 5;
     if (sourceEl) flyStar(sourceEl);
     sfx.star();
-    render();
+    addCoins(n * 5);
     const slot = $$('#starRow [data-star]')[Math.min(state.todayStars, 5) - 1];
     if (slot) { slot.classList.remove('pop'); void slot.offsetWidth; slot.classList.add('pop'); }
   }
@@ -357,7 +216,7 @@
 
   function openQuiz(config) {
     clearTimeout(advanceTimer);
-    quiz = { ...config, index: 0, earned: 0, locked: false };
+    quiz = { ...config, index: 0, earned: 0, locked: false, award: config.award !== false };
     $('#quizKicker').textContent = config.kicker;
     $('#quizTitle').textContent = config.title;
     $('#quizResult').hidden = true;
@@ -413,7 +272,7 @@
       lb.className = 'btn btn-ghost';
       lb.textContent = '🔊 听单词 Listen';
       lb.addEventListener('click', () => {
-        const ok = speak(q.speak, { rate: 0.75 });
+        const ok = speak(q.speak, { context: 'quiz' });
         if (!ok) {
           const fb = $('#quizFeedback');
           fb.textContent = '当前设备不支持语音，请看发音提示：' + q.hint;
@@ -453,7 +312,8 @@
       fb.classList.add('good');
       sfx.correct();
       quiz.earned += 1;
-      awardStars(1, btn);
+      if (quiz.award) awardStars(1, btn);
+      emit('coco:answer', { correct: true, word: q.answer, zh: q.answerZh });
       advanceTimer = setTimeout(() => {
         quiz.index += 1;
         if (quiz.index >= quiz.questions.length) finishQuiz();
@@ -465,6 +325,7 @@
       fb.textContent = `✗ 再试一次！Try again — 提示：${q.hint}`;
       fb.classList.add('bad');
       sfx.wrong();
+      emit('coco:answer', { correct: false, word: q.answer, zh: q.answerZh });
     }
   }
 
@@ -475,11 +336,14 @@
     const result = $('#quizResult');
     result.hidden = false;
     const total = quiz.questions.length;
-    $('#resultTitle').textContent = quiz.earned === total ? '完美通关！Perfect!' : '冒险完成！Well done!';
-    $('#resultText').textContent = `这一轮你赢得了 ${quiz.earned} 颗星星 ⭐（共 ${total} 题）。星星和金币已存入本机宝箱。`;
+    $('#resultTitle').textContent = quiz.earned === total ? '完美通关！Perfect!' : '练习完成！Well done!';
+    $('#resultText').textContent = quiz.award
+      ? `这一轮答对 ${quiz.earned} 题（共 ${total} 题），星星 ⭐ 和金币 🪙 已存入本机宝箱。`
+      : `这一轮答对 ${quiz.earned} 题（共 ${total} 题）。今天这份奖励已经领过啦，复习不重复加分。`;
     sfx.win();
-    if (quiz.earned === total) confetti(70);
+    if (quiz.earned === total) { confetti(70); if (quiz.award) addCoins(10); }
     quiz.onFinish && quiz.onFinish(quiz.earned);
+    emit('coco:quiz', { earned: quiz.earned, total });
     $('#quizDone').focus();
   }
 
@@ -494,284 +358,20 @@
   $('#quizReplay').addEventListener('click', () => {
     const cfg = quiz;
     closeQuiz();
-    // 重新生成字母题，保持新鲜感
-    if (cfg.rebuild) openQuiz(cfg.rebuild());
-    else openQuiz(cfg);
+    openQuiz(cfg);
   });
 
-  /* ---------------- 每日冒险：颜色练习 ---------------- */
-  function adventureConfig() {
-    return {
-      kicker: "Today's Adventure",
-      title: '颜色冒险 Color Adventure',
-      questions: COLOR_QUESTIONS.map(c => ({
-        prompt: 'What color is it?',
-        promptZh: '这块颜色用英语怎么说？',
-        color: c.color,
-        answer: c.name,
-        answerZh: c.zh,
-        hint: `它是 ${c.zh}，英文是 ${c.name}。`,
-        options: shuffle([...c.options]),
-      })),
-      onFinish() {
-        $('#startAdventureLabel').textContent = '再玩一次';
-        toast('🌈 颜色冒险完成！Lumi 的花园更漂亮了');
-      },
-    };
-  }
-
-  $('#startAdventure').addEventListener('click', () => { sfx.click(); openQuiz(adventureConfig()); });
-
-  /* ---------------- 课程练习 ---------------- */
-  function courseConfig(id) {
-    const c = COURSES[id];
-    return {
-      kicker: c.title,
-      title: `${c.zh} · 单词练习`,
-      questions: shuffle([...c.questions]).map(q => ({
-        prompt: 'What is this?',
-        promptZh: '图片里的东西用英语怎么说？',
-        emoji: q.emoji,
-        emojiLabel: q.zh,
-        answer: q.answer,
-        answerZh: q.zh,
-        hint: `它的意思是“${q.zh}”。`,
-        options: shuffle([...q.options]),
-      })),
-      onFinish() {
-        const st = state.courses[id];
-        if (st.done < c.total) {
-          st.done += 1;
-          toast(`📚 ${c.zh}进度 +1 课！`);
-        } else {
-          toast(`🎉 ${c.zh}已全部完成，复习也很棒！`);
-        }
-        render();
-      },
-    };
-  }
-
-  $$('[data-open-course]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const id = btn.dataset.openCourse;
-      sfx.click();
-      const cfg = courseConfig(id);
-      const origFinish = cfg.onFinish;
-      cfg.onFinish = (earned) => { state.courses[id].stars += earned; origFinish(earned); };
-      openQuiz(cfg);
-    });
-  });
-
-  /* ---------------- 每日单词 ---------------- */
-  $('#listenWord').addEventListener('click', () => {
-    const w = WORDS[state.wordIndex % WORDS.length];
-    const btn = $('#listenWord');
-    const hint = $('#pronHint');
-    if (!state.soundOn) {
-      hint.hidden = false;
-      toast('音效已关闭，为你展示发音提示');
-      return;
-    }
-    const ok = speak(`${w.word}. ${w.sentence}`, {
-      onEnd(err) {
-        btn.classList.remove('is-speaking');
-        $('#listenIcon').textContent = '🔊';
-        if (err) hint.hidden = false;
-      },
-    });
-    if (ok) {
-      hint.hidden = true;
-      btn.classList.add('is-speaking');
-      $('#listenIcon').textContent = '🎧';
-    } else {
-      hint.hidden = false;
-      toast('当前设备不支持语音，为你展示发音提示');
-    }
-  });
-
-  function wordConfig() {
-    const w = WORDS[state.wordIndex % WORDS.length];
-    const distractors = WORDS.filter(x => x.word !== w.word);
-    const pick = shuffle([...distractors]).slice(0, 2);
-    return {
-      kicker: 'Word of the Day',
-      title: `单词练习 · ${w.word}`,
-      questions: [
-        {
-          prompt: `Which one is "${w.word}"?`,
-          promptZh: `哪个图片是 ${w.zh}？`,
-          emoji: '👀',
-          emojiLabel: '找一找',
-          answer: w.emoji,
-          answerZh: w.zh,
-          hint: `${w.zh} 的样子是 ${w.emoji}。`,
-          emojiOptions: true,
-          options: shuffle([w.emoji, ...pick.map(x => x.emoji)]),
-        },
-        {
-          prompt: `How do you say "${w.zh}" in English?`,
-          promptZh: '选出正确的英文单词。',
-          emoji: w.emoji,
-          emojiLabel: w.zh,
-          answer: w.word,
-          answerZh: w.zh,
-          hint: `跟我读：${w.word}，${w.phonetic}。`,
-          options: shuffle([w.word, ...pick.map(x => x.word)]),
-        },
-        {
-          prompt: 'Listen and choose the word.',
-          promptZh: `听一听，选出这个单词。发音：${w.phonetic}`,
-          emoji: '🔊',
-          emojiLabel: '听单词',
-          speak: w.word,
-          answer: w.word,
-          answerZh: w.zh,
-          hint: `发音提示：${w.hint}`,
-          options: shuffle([w.word, ...pick.map(x => x.word)]),
-        },
-      ],
-      onFinish() {
-        state.wordPracticed = true;
-        if (state.weeklyWords < 25) state.weeklyWords += 1;
-        render();
-        toast('🍎 单词练习完成！本周单词 +1');
-      },
-    };
-  }
-
-  $('#practiceWord').addEventListener('click', () => { sfx.click(); openQuiz(wordConfig()); });
-
-  $('#nextWord').addEventListener('click', () => {
-    state.wordIndex = (state.wordIndex + 1) % WORDS.length;
-    state.wordPracticed = false;
-    $('#pronHint').hidden = true;
-    sfx.click();
-    render();
-    toast(`下一个单词：${WORDS[state.wordIndex].word} ${WORDS[state.wordIndex].emoji}`);
-  });
-
-  /* ---------------- 字母寻宝 ---------------- */
-  function letterConfig() {
-    const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
-    const rounds = shuffle([...alphabet]).slice(0, 5);
-    return {
-      kicker: 'Letter Hunt · 5-min game',
-      title: '字母寻宝 Letter Hunt',
-      rebuild: letterConfig,
-      questions: rounds.map(letter => {
-        const others = shuffle(alphabet.filter(l => l !== letter)).slice(0, 5);
-        return {
-          prompt: `Find the letter "${letter}"`,
-          promptZh: '在下面的字母里找到它，点一点！',
-          letter,
-          answer: letter,
-          answerZh: `字母 ${letter}`,
-          hint: `仔细看看，${letter} 就藏在里面。`,
-          options: shuffle([letter, ...others]),
-        };
-      }),
-      onFinish() { toast('🔤 字母寻宝完成！你的眼睛真亮'); },
-    };
-  }
-
-  $('#openLetterHunt').addEventListener('click', () => { sfx.click(); openQuiz(letterConfig()); });
-
-  /* ---------------- 一起唱 ---------------- */
-  const songDialog = $('#songDialog');
-  let songIndex = 0;
-  let songPlaying = false;
-  let songLine = 0;
-
-  function renderSongTabs() {
-    const tabs = $('#songTabs');
-    tabs.innerHTML = '';
-    SONGS.forEach((s, i) => {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'song-tab';
-      b.setAttribute('role', 'tab');
-      b.setAttribute('aria-selected', i === songIndex ? 'true' : 'false');
-      b.textContent = `${s.title} · ${s.zh}`;
-      b.addEventListener('click', () => { stopSong(); songIndex = i; renderSong(); sfx.click(); });
-      tabs.appendChild(b);
-    });
-  }
-
-  function renderSong() {
-    renderSongTabs();
-    const lyrics = $('#songLyrics');
-    lyrics.innerHTML = '';
-    SONGS[songIndex].lines.forEach((line, i) => {
-      const li = document.createElement('li');
-      li.textContent = line;
-      if (songPlaying && i === songLine) li.classList.add('is-active');
-      lyrics.appendChild(li);
-    });
-    $('#songHint').hidden = ttsOK() && state.soundOn;
-    $('#songPlay').disabled = !(ttsOK() && state.soundOn);
-    $('#songPlay').textContent = songPlaying ? '♪ 正在朗读…' : '▶ 播放朗读';
-    $('#songStop').hidden = !songPlaying;
-  }
-
-  function playSong() {
-    if (!ttsOK() || !state.soundOn) { $('#songHint').hidden = false; return; }
-    stopSpeech();
-    songPlaying = true;
-    songLine = 0;
-    renderSong();
-    const next = () => {
-      if (!songPlaying) return;
-      if (songLine >= SONGS[songIndex].lines.length) { stopSong(); toast('🎵 唱完啦！给自己鼓鼓掌 👏'); return; }
-      const li = $$('#songLyrics li')[songLine];
-      $$('#songLyrics li').forEach(x => x.classList.remove('is-active'));
-      if (li) { li.classList.add('is-active'); li.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
-      const ok = speak(SONGS[songIndex].lines[songLine], {
-        rate: 0.9,
-        onEnd(err) {
-          if (err) { if (songPlaying) { stopSong(); $('#songHint').hidden = false; } return; }
-          songLine += 1;
-          setTimeout(next, 250);
-        },
-      });
-      if (!ok) { stopSong(); $('#songHint').hidden = false; }
-    };
-    next();
-  }
-
-  function stopSong() {
-    songPlaying = false;
-    stopSpeech();
-    if (songDialog.open) renderSong();
-  }
-
-  $('#openSingAlong').addEventListener('click', () => {
-    sfx.click();
-    songIndex = 0; songPlaying = false; songLine = 0;
-    renderSong();
-    songDialog.showModal();
-  });
-  $('#songPlay').addEventListener('click', playSong);
-  $('#songStop').addEventListener('click', () => { stopSong(); sfx.click(); });
-  songDialog.addEventListener('close', stopSong);
-
-  /* ---------------- 搜索过滤 ---------------- */
+  /* ---------------- 搜索过滤（委托给魔法地图） ---------------- */
   const searchInput = $('#courseSearch');
   const searchClear = $('#searchClear');
 
   function filterCourses() {
-    const q = searchInput.value.trim().toLowerCase();
+    const q = searchInput.value.trim();
     searchClear.hidden = q === '';
-    let visible = 0;
-    for (const [id, c] of Object.entries(COURSES)) {
-      const li = $(`#courseGrid li[data-course="${id}"]`);
-      const hay = (c.title + ' ' + c.zh + ' ' + c.keywords).toLowerCase();
-      const show = q === '' || hay.includes(q);
-      li.hidden = !show;
-      if (show) visible += 1;
-    }
-    $('#courseEmpty').hidden = visible > 0;
-    $('#courseGrid').hidden = visible === 0;
-    $('#searchStatus').textContent = q === '' ? '' : (visible > 0 ? `找到 ${visible} 个匹配课程` : '没有找到匹配课程');
+    const status = $('#searchStatus');
+    if (!window.CoCoMap) { if (status) status.textContent = ''; return; }
+    const hits = window.CoCoMap.filter(q);
+    if (status) status.textContent = hits === -1 ? '' : (hits > 0 ? `找到 ${hits} 个匹配关卡` : '没有找到匹配关卡');
   }
 
   searchInput.addEventListener('input', filterCourses);
@@ -782,11 +382,8 @@
     searchInput.focus();
   }
   searchClear.addEventListener('click', clearSearch);
-  $('#emptyClear').addEventListener('click', clearSearch);
-  $('#showAllCourses').addEventListener('click', () => {
-    clearSearch();
-    $('#courses').scrollIntoView({ behavior: 'smooth', block: 'start' });
-  });
+  const emptyClearBtn = $('#emptyClear');
+  if (emptyClearBtn) emptyClearBtn.addEventListener('click', clearSearch);
 
   /* ---------------- 音效开关 ---------------- */
   const soundToggle = $('#soundToggle');
@@ -794,7 +391,7 @@
     soundToggle.setAttribute('aria-pressed', String(state.soundOn));
     soundToggle.setAttribute('aria-label', state.soundOn ? '音效：开，点击关闭' : '音效：关，点击打开');
     $('#soundIcon').textContent = state.soundOn ? '🔊' : '🔇';
-    if (!state.soundOn) { stopSpeech(); stopSong(); }
+    if (!state.soundOn) stopSpeech();
   }
   soundToggle.addEventListener('click', () => {
     state.soundOn = !state.soundOn;
@@ -813,11 +410,10 @@
     save();
     render();
     renderSound();
-    $('#startAdventureLabel').textContent = '开始冒险';
-    $('#pronHint').hidden = true;
     confirmDialog.close();
     sfx.click();
     toast('↺ 演示进度已重置，重新开始冒险吧！');
+    emit('coco:reset', {});
   });
 
   /* ---------------- 弹窗通用关闭 ---------------- */
@@ -837,12 +433,16 @@
 
   /* ---------------- 侧栏导航高亮 ---------------- */
   const navLinks = $$('[data-nav]');
-  const sections = ['adventure', 'courses', 'word', 'games', 'stars']
+  const sections = ['map', 'pets', 'magic', 'stars']
     .map(id => document.getElementById(id)).filter(Boolean);
   const observer = new IntersectionObserver(entries => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
-        navLinks.forEach(l => l.setAttribute('aria-current', String(l.dataset.nav === entry.target.id)));
+        navLinks.forEach(l => {
+          const on = l.dataset.nav === entry.target.id;
+          l.setAttribute('aria-current', String(on));
+          if (on) l.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+        });
       }
     });
   }, { rootMargin: '-30% 0px -55% 0px', threshold: 0 });
@@ -861,4 +461,7 @@
   render();
   renderSound();
   filterCourses();
+
+  /* 供神兽/魔法/地图模块复用的轻量桥接，不暴露内部状态 */
+  window.CoCoBridge = { toast, confetti, sfx, soundOn: () => state.soundOn, getCoins, spendCoins, addCoins, awardStars };
 })();

@@ -11,6 +11,9 @@ node_modules/
 # Qoder 设计工作台生成的本地描述符（含部署 ID 与 indexHtml 快照，非源码）
 *.qoder.site
 
+# ImageGen 直出的原始大图（1024px PNG），已压缩为 web/assets/{pets,conjure} 成品，代码不引用
+vibe_images/
+
 # 编辑器 / 系统
 .vscode/
 .idea/
