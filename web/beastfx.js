@@ -25,6 +25,17 @@
     qilin: { name: '麒麟 · 厚土晶涌', ms: 4600 },
   };
 
+  /* 魔法等级与种类的演出加成：只作用在元素法术层，神兽本尊保持识别色。
+     五只神兽的粒子循环有二十多处，逐个改不现实，所以统一从外层放大/加密/加久/加震。 */
+  const LEVEL_POWER = [
+    { span: 1.00, emit: 1.00, extra: 0, shake: 1.00, long: 1.00 },
+    { span: 1.08, emit: 1.30, extra: 1, shake: 1.30, long: 1.06 },
+    { span: 1.17, emit: 1.60, extra: 2, shake: 1.60, long: 1.12 },
+    { span: 1.28, emit: 2.00, extra: 3, shake: 1.95, long: 1.20 },
+  ];
+  let pw = LEVEL_POWER[0];
+  const powerOf = level => LEVEL_POWER[clamp((level | 0) - 1, 0, LEVEL_POWER.length - 1)];
+
   /* 强度曲线：快起、稳燃、慢收 */
   const burn = t => (t < 0.14 ? t / 0.14 : t > 0.72 ? clamp((1 - t) / 0.28, 0, 1) : 1);
   const ss = x => x * x * (3 - 2 * x);
@@ -212,6 +223,8 @@
           ctx.restore();
         }
 
+        /* 元素层换色：同一套朱雀喷火动画，靠色相旋转变成另一种魔法；神兽本尊已经画完了，不受影响 */
+        if (pw.hue) ctx.filter = `hue-rotate(${pw.hue}deg)`;
         if (breathOn) {
           /* 喙尖作为喷火原点 */
           const lx = -0.24 * sc * scl, ly = -0.04 * sc * scl;
@@ -221,14 +234,14 @@
           const L = Math.hypot(dx, dy) || 1;
           px = -dy / L; py = dx / L;
           /* 连续喷吐：粒子沿喷轴飞行并烧尽，色温随射程由白热转暗红 */
-          emitJ += dt * 240 * eIn;
+          emitJ += dt * 240 * eIn * pw.emit;
           while (emitJ >= 1 && parts.length < 420) {
             emitJ -= 1;
             parts.push({ m: 0, b: clock, v: 2.7 + R() * 1.3, ph: R() * 6.2832, amp: 0.35 + R() * 1.1, s0: sc * (0.02 + R() * 0.024), s1: sc * (0.06 + R() * 0.07), a: 0.22 + R() * 0.2, ttl: 0 });
           }
           /* 落点舔火与升烟 */
           if (eIn > 0.25) {
-            emitL += dt * 70 * eIn;
+            emitL += dt * 70 * eIn * pw.emit;
             while (emitL >= 1 && parts.length < 520) {
               emitL -= 1;
               parts.push({ m: R() < 0.22 ? 2 : 1, b: clock, x: tx + (R() - 0.5) * sc * 0.34, y: ty + (R() - 0.5) * sc * 0.08, vx: (R() - 0.5) * sc * 0.55, vy: -sc * (0.25 + R() * 0.5), ph: R() * 6.2832, s0: sc * (0.03 + R() * 0.03), s1: sc * (0.08 + R() * 0.08), a: 0.25 + R() * 0.2, ttl: 0.35 + R() * 0.3 });
@@ -343,6 +356,7 @@
         }
         ctx.globalCompositeOperation = 'source-over';
         ctx.globalAlpha = 1;
+        ctx.filter = 'none';
       },
     };
   }
@@ -1222,12 +1236,12 @@
           const sc = Math.min(st.W, st.H) * o.scale;
           const m = motion(t, clock, st, anchor, sc);
           const al = m.a * (t > 0.94 ? clamp((1 - t) / 0.06, 0, 1) : 1);
-          const X = m.x + st.sx, Y = m.y + st.sy, S = sc * m.s;
+          const X = m.x + st.sx * pw.shake, Y = m.y + st.sy * pw.shake, S = sc * m.s;
           const rot = m.rot || 0;
-          /* 招式起手：镜头震动 + 三道错相的贴地冲击环 */
+          /* 招式起手：镜头震动 + 数道错相的贴地冲击环（等级越高环越多、震得越狠） */
           while (ip < o.impact.length && t >= o.impact[ip]) {
             st.hit();
-            for (let k = 0; k < 3; k++) rings.push({ b: clock + k * 0.06, sp: 1 + k * 0.48 });
+            for (let k = 0; k < 3 + pw.extra; k++) rings.push({ b: clock + k * 0.06, sp: 1 + k * 0.48 });
             ip++;
           }
           hist.push([X, Y, rot, S, m.flip]);
@@ -1282,10 +1296,16 @@
           if (it > 0) {
             /* 把神兽当前的位姿交给元素法术，刃风/晶簇才认得出是从它身上发出来的 */
             inner.at = { x: X, y: Y, s: S };
+            /* 等级=以神兽为原点放大元素层；魔法种类=整层色相旋转。神兽本尊在这段之外，不受影响 */
+            ctx.save();
+            if (pw.hue) ctx.filter = `hue-rotate(${pw.hue}deg)`;
+            if (pw.span !== 1) { ctx.translate(X, Y); ctx.scale(pw.span, pw.span); ctx.translate(-X, -Y); }
             inner.draw(ctx, it, dt, box2);
+            ctx.restore();
           }
           ctx.globalCompositeOperation = 'source-over';
           ctx.globalAlpha = 1;
+          ctx.filter = 'none';
         },
       };
     };
@@ -1334,6 +1354,9 @@
     const sp = SPELLS[id];
     if (!sp) return false;
     stop();
+    /* 种类决定色相偏移，等级决定强度；不传则退回各神兽的一级默认魔法 */
+    const book = window.CoCoSpells ? window.CoCoSpells.get(id, opts.slot) : null;
+    pw = Object.assign({ hue: (book && book.hue) || 0 }, powerOf(opts.level));
     const canvas = document.createElement('canvas');
     canvas.className = 'beast-fx';
     canvas.setAttribute('aria-hidden', 'true');
@@ -1351,7 +1374,7 @@
     let anchor = opts.anchor;
     if (!anchor || !isFinite(anchor.x)) anchor = { x: w / 2, y: h * 0.66 };
     const fx = BUILD[id](anchor, { w, h }, opts.stage | 0);
-    const ms = reduced() ? 620 : sp.ms;
+    const ms = reduced() ? 620 : Math.round(sp.ms * pw.long);
     const onResize = () => resize();
     window.addEventListener('resize', onResize);
     let last = performance.now();
@@ -1369,5 +1392,11 @@
     return true;
   }
 
-  window.BeastFX = { cast, stop, SPELLS, name: id => (SPELLS[id] || {}).name || '' };
+  /* 展示名优先取分配表里的咒语名，让「施展的是哪一种魔法」和动画保持一致 */
+  function spellName(id, slot) {
+    const book = window.CoCoSpells ? window.CoCoSpells.get(id, slot) : null;
+    return (book && book.spell) || (SPELLS[id] || {}).name || '';
+  }
+
+  window.BeastFX = { cast, stop, SPELLS, LEVEL_POWER, name: (id, slot) => spellName(id, slot) };
 })();

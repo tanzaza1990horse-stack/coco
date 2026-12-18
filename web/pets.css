@@ -209,7 +209,43 @@
 .pm-block { margin: 0; font-size: 12.5px; font-weight: 700; color: #B4531F; }
 .pet-card-magic { font-weight: 800; color: var(--coco-grape-deep); }
 
+/* 四种魔法槽：每种对应一本地图课文，前一种升到满级才解锁下一种 */
+.pm-slots { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; }
+.pm-slot { display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; border-radius: 15px; background: #FFFDF8; border: 1px solid var(--site-border); }
+.pm-slot.is-locked { background: #F6EFE2; opacity: .68; }
+.pm-slot.is-max { border-color: #A9E0BC; background: #F4FCF7; }
+.pm-slot-dot { flex: none; width: 14px; height: 14px; margin-top: 4px; border-radius: 50%; box-shadow: inset 0 0 0 3px rgba(255,255,255,.6); }
+.pm-slot-main { flex: 1 1 auto; min-width: 0; }
+.pm-slot-name { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; margin: 0; font-size: 14px; font-weight: 800; color: var(--coco-plum); }
+.pm-slot-name em { font-style: normal; font-size: 11.5px; font-weight: 800; color: var(--coco-grape-deep); background: #F1E7D6; padding: 2px 7px; border-radius: 999px; }
+.pm-pips { display: inline-flex; gap: 3px; }
+.pm-pip { width: 7px; height: 7px; border-radius: 50%; background: #E4D5BC; }
+.pm-pip.is-on { background: var(--coco-amber); }
+.pm-slot-book { margin: 2px 0 0; font-size: 12px; color: var(--site-muted); }
+.pm-slot-note { margin: 3px 0 0; font-size: 12px; line-height: 1.55; color: var(--site-muted); }
+.pm-slot-note strong { color: var(--coco-grape-deep); }
+.pm-slot-acts { flex: none; display: flex; flex-direction: column; gap: 6px; }
+.pm-slot-acts .btn-mini { min-height: 34px; padding: 5px 11px; font-size: 12.5px; }
+@media (max-width: 560px) {
+  .pm-slot { flex-wrap: wrap; }
+  .pm-slot-acts { flex-direction: row; width: 100%; }
+  .pm-slot-acts .btn-mini { flex: 1 1 0; }
+}
+
 /* ============ 朗读《魔法苹果》弹窗 ============ */
+/* 四本魔法书导航：横向切换当前要练的魔法 */
+.bm-slots { list-style: none; margin: 0 0 12px; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
+.bm-slots:empty { display: none; }
+.bm-slot-btn { display: grid; gap: 2px; justify-items: center; width: 100%; min-height: 62px; padding: 8px 6px; border-radius: 14px; border: 1px solid #E4D5BC; background: #FFFDF8; font: inherit; cursor: pointer; }
+.bm-slot-btn.is-cur { border-color: var(--coco-grape); background: linear-gradient(135deg, #F3ECFF, #FFF7E8); box-shadow: 0 3px 12px rgba(143,107,224,.16); }
+.bm-slot-btn.is-max { border-color: #A9E0BC; }
+.bm-slot-btn.is-locked { opacity: .55; cursor: not-allowed; background: #F6EFE2; }
+.bm-slot-book { font-size: 12px; font-weight: 800; color: var(--coco-plum); }
+.bm-slot-spell { font-size: 11.5px; color: var(--site-muted); }
+.bm-slot-lv { font-size: 11px; font-weight: 800; color: var(--coco-grape-deep); }
+.bm-line.is-passed { border-color: #A9E0BC; }
+.bm-line.is-passed .bm-idx { background: #2E9E5B; }
+.bm-lack.is-good { color: #1B6B3C; }
 .modal-bmagic { max-width: 620px; }
 .bm-intro { margin: 0 0 12px; font-size: 13.5px; line-height: 1.7; color: var(--site-muted); }
 .bm-intro strong { color: var(--coco-plum); }
@@ -257,4 +293,52 @@ canvas.beast-fx { position: fixed; inset: 0; z-index: 97; pointer-events: none; 
 
 @media (prefers-reduced-motion: reduce) {
   .bm-mic.is-listening { animation: none; }
+}
+
+/* ============ 神兽图鉴 · 四凶与龙子（碎片掉落与合成） ============ */
+.relic-block { margin-top: 22px; padding: 16px 16px 18px; border-radius: 22px; background: linear-gradient(160deg, #FFF8EA, #FDF1DF); border: 1px solid var(--site-border); }
+.relic-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.relic-head .pd-section-title { margin: 0; }
+.relic-summary { margin: 0; font-size: 12.5px; font-weight: 700; color: var(--site-muted); }
+.relic-summary strong { color: var(--coco-plum); }
+.rl-pity { display: inline-block; margin-left: 6px; padding: 2px 8px; border-radius: 999px; background: #FFE9C7; color: #9A5B00; font-size: 11.5px; font-weight: 800; }
+.rl-tease { display: inline-block; margin-left: 6px; padding: 2px 8px; border-radius: 999px; background: #EAE4FF; color: #5A47A8; font-size: 11.5px; font-weight: 800; }
+.relic-note { margin: 10px 0 0; font-size: 12.5px; line-height: 1.7; color: var(--site-muted); }
+.relic-note strong { color: #B4531F; }
+.relic-bar { display: block; margin: 12px 0 14px; height: 8px; border-radius: 999px; background: #EFE2CC; overflow: hidden; }
+.relic-bar .pet-bar-fill { background: linear-gradient(90deg, var(--coco-amber), var(--coco-plum)); }
+.relic-album { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(158px, 1fr)); gap: 12px; }
+.rl-card { border-radius: 18px; background: var(--site-surface); border: 1.5px solid var(--site-border); overflow: hidden; }
+.rl-card.is-ready { border-color: var(--rl-base); box-shadow: 0 6px 18px -10px var(--rl-base); }
+.rl-card.is-hatched { border-color: var(--rl-deep); background: linear-gradient(170deg, #fff, var(--rl-light)); }
+.rl-face { display: block; width: 100%; border: 0; background: none; padding: 10px 10px 6px; text-align: center; cursor: pointer; font: inherit; color: inherit; }
+.rl-art { position: relative; display: block; width: 92px; height: 92px; margin: 0 auto 6px; border-radius: 50%; background: radial-gradient(circle at 50% 42%, var(--rl-light), #FFFFFF 72%); overflow: hidden; }
+.rl-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.rl-card:not(.is-hatched) .rl-art img { filter: grayscale(1) brightness(.5) contrast(1.1); opacity: .5; }
+.rl-card.no-art .rl-art img { display: none; }
+.rl-card.no-art .rl-art { background: radial-gradient(circle at 50% 42%, var(--rl-light), #F3E7D4 74%); }
+.rl-ghost { position: absolute; inset: 0; display: grid; place-items: center; font-size: 30px; }
+.rl-card.is-hatched .rl-ghost { display: none; }
+.rl-name { display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 15px; font-weight: 900; color: var(--site-fg); }
+.rl-name em { font-style: normal; font-size: 10.5px; font-weight: 800; padding: 1px 6px; border-radius: 999px; background: var(--rl-deep); color: #fff; }
+.rl-en { display: block; margin-top: 2px; font-size: 11px; color: var(--site-muted); }
+.rl-pips { display: flex; justify-content: center; gap: 3px; margin: 8px 0 6px; }
+.rl-pip { width: 9px; height: 9px; border-radius: 3px; background: #EADCC4; transform: rotate(45deg); }
+.rl-pip.is-on { background: var(--rl-base); }
+.rl-frac { display: block; font-size: 11.5px; font-weight: 800; color: var(--site-muted); }
+.rl-card.is-hatched .rl-frac { color: #1B6B3C; }
+.rl-foot { display: block; padding: 0 10px 10px; text-align: center; }
+.rl-btn { font: inherit; font-size: 12.5px; font-weight: 900; padding: 7px 12px; border-radius: 999px; cursor: pointer; min-height: 36px; border: 1px solid transparent; }
+.rl-btn.is-merge { background: linear-gradient(135deg, var(--coco-amber), var(--rl-base)); color: #3A2410; border-color: transparent; }
+.rl-btn.is-open { background: #FFFDF8; color: var(--coco-plum); border-color: #E4D5BC; }
+.rl-lack { font-size: 11.5px; font-weight: 700; color: var(--site-muted); }
+.rl-lack strong { color: #B4531F; }
+.pm-none { margin: 4px 0 0; font-size: 13px; line-height: 1.75; color: var(--site-muted); background: #FFF8EA; border: 1px dashed #E4D5BC; border-radius: 14px; padding: 12px 14px; }
+.pm-none strong { color: var(--coco-plum); }
+@media (max-width: 560px) {
+  .relic-album { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .rl-art { width: 76px; height: 76px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rl-card.is-ready { box-shadow: none; }
 }

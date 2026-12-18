@@ -771,6 +771,9 @@
       br().awardStars && br().awardStars(delta, $('#lsTier'));
       br().confetti && br().confetti(tier === 3 ? 90 : 50);
       emit('coco:quiz', { earned: delta, total: 3 });
+      /* 只有刷新最好成绩才掷碎片，重复低分关不会白送 */
+      const rl = window.CoCoRelics;
+      if (rl) rl.drop(Math.round(lesson.firstTry / (lesson.story.quiz.length || 1) * 100), 'map');
     } else {
       $('#lsResultTitle').textContent = tier === 3 ? '又是满星！🌟' : '练习完成！';
       text = `本关最好成绩 ★×${prev} 已保留——同一关卡不会重复得分，冲 ★×3 才有新星星哦。`;

@@ -7,10 +7,10 @@
   <meta name="description" content="CoCo Orange 是一个游戏化儿童英语学习演示网站：魔法地图故事闯关、神兽养成与跟读魔法。所有进度仅保存在本机浏览器。">
   <meta name="theme-color" content="#FFF5E6">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="stylesheet" href="styles.css?v=20261216-3">
-  <link rel="stylesheet" href="pets.css?v=20261216-3">
-  <link rel="stylesheet" href="magic.css?v=20261216-3">
-  <link rel="stylesheet" href="map.css?v=20261216-3">
+  <link rel="stylesheet" href="styles.css?v=20261218-8">
+  <link rel="stylesheet" href="pets.css?v=20261218-8">
+  <link rel="stylesheet" href="magic.css?v=20261218-8">
+  <link rel="stylesheet" href="map.css?v=20261218-8">
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -24,7 +24,7 @@
       <nav class="side-nav" aria-label="页面区块">
         <ul>
           <li><a href="#map" data-nav="map" aria-current="true"><span class="nav-ico" aria-hidden="true">🗺️</span><span class="nav-label">地图</span></a></li>
-          <li><a href="#pets" data-nav="pets"><span class="nav-ico" aria-hidden="true">🐉</span><span class="nav-label">神兽</span></a></li>
+          <li><a href="#pets" data-nav="pets"><span class="nav-ico" aria-hidden="true">🐉</span><span class="nav-label">宠物</span></a></li>
           <li><a href="#magic" data-nav="magic"><span class="nav-ico" aria-hidden="true">🪄</span><span class="nav-label">魔法</span></a></li>
           <li><a href="#stars" data-nav="stars"><span class="nav-ico" aria-hidden="true">⭐</span><span class="nav-label">星星</span></a></li>
         </ul>
@@ -113,6 +113,16 @@
           </div>
           <p class="pets-intro">青龙、朱雀、白虎、玄武、麒麟——五只上古神兽等你孵化。喂食、玩耍、学习、休息、抚摸都要花金币，而金币只能靠学习赚取：地图闯关按表现每关最高 +3⭐（=15 金币），重玩不重复得分。照顾它们长大，你每答对一道题，陪伴的神兽还会获得经验、记下新单词，慢慢进化。所有进度只保存在本机浏览器（演示数据）。</p>
           <ul class="pet-roster" id="petRoster" aria-label="神兽列表"></ul>
+
+          <div class="relic-block" id="relics">
+            <div class="relic-head">
+              <p class="pd-section-title">神兽图鉴 · 四凶与龙子</p>
+              <p class="relic-summary" id="relicSummary"></p>
+            </div>
+            <p class="relic-note">把一篇课文完整读通、或闯出一关的新最好成绩，就能按正确度掷一次「神兽碎片」：<strong>≥92% 掉 40%</strong>、≥85% 掉 28%、≥75% 掉 16%、再低也留 5%；连续 6 次空手，第 7 次必掉。每只瑞兽集满 <strong>10</strong> 片就能合成一枚神兽蛋，破壳后住进上面的神兽园，可以设为陪伴——图鉴瑞兽专心陪读，不修魔法。带「凶兽·已驯」标签的四只是四凶：传说里最调皮的神兽，靠认真朗读才被感化留下。</p>
+            <span class="pet-bar relic-bar" aria-hidden="true"><span class="pet-bar-fill" id="relicFill"></span></span>
+            <ul class="relic-album" id="relicAlbum" aria-label="神兽碎片图鉴"></ul>
+          </div>
         </section>
 
         <section class="magic-section" id="magic" aria-labelledby="magicTitle">
@@ -287,11 +297,12 @@
     <div class="modal-head">
       <span class="modal-mascot modal-mascot-teal" aria-hidden="true">🪄</span>
       <div class="modal-heading">
-        <p class="eyebrow" id="bmKicker">Beast Magic · Level 1 · The Magic Apple</p>
+        <p class="eyebrow" id="bmKicker">Beast Magic</p>
         <h2 id="bmTitle">教神兽学魔法</h2>
       </div>
       <button class="icon-btn modal-close" type="button" data-close aria-label="关闭魔法修行">✕</button>
     </div>
+    <ol class="bm-slots" id="bmSlots"></ol>
     <p class="bm-intro" id="bmIntro"></p>
     <div class="bm-energy">
       <div class="bm-energy-row"><span class="bm-energy-label">魔法能量</span><strong id="bmEnergy">0 / 100 ⚡</strong></div>
@@ -302,25 +313,29 @@
     <ol class="bm-lines" id="bmLines"></ol>
     <p class="pron-hint" id="bmNote" hidden></p>
     <p class="bm-lack" id="bmLack" hidden></p>
+    <p class="bm-lack" id="bmHint" hidden></p>
     <div class="bm-actions">
-      <button class="btn btn-plum" type="button" id="bmCast" hidden>🪄 施展魔法（-50⚡）</button>
+      <button class="btn btn-yellow" type="button" id="bmAdvance" hidden></button>
+      <button class="btn btn-plum" type="button" id="bmCast" hidden></button>
       <button class="btn btn-ghost" type="button" data-close>先不练了</button>
     </div>
-    <p class="bm-note">朗读评分由本机 Whisper 完成，录音不上传 · 课文《魔法苹果》来自地图第一关</p>
+    <p class="bm-note">朗读评分由本机 Whisper 完成，录音不上传 · 魔法课文全部取自魔法地图的主课文</p>
   </dialog>
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
   <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
 
-  <script src="voice.js?v=20261216-3" defer></script>
-  <script src="asr.js?v=20261216-3" defer></script>
-  <script src="app.js?v=20261216-3" defer></script>
-  <script src="map.js?v=20261216-3" defer></script>
-  <script src="pets.js?v=20261216-3" defer></script>
-  <script src="beastfx.js?v=20261216-3" defer></script>
-  <script src="beastmagic.js?v=20261216-3" defer></script>
-  <script src="spellfx.js?v=20261216-3" defer></script>
-  <script src="conjure.js?v=20261216-3" defer></script>
-  <script src="magic.js?v=20261216-3" defer></script>
+  <script src="voice.js?v=20261218-8" defer></script>
+  <script src="asr.js?v=20261218-8" defer></script>
+  <script src="app.js?v=20261218-8" defer></script>
+  <script src="map.js?v=20261218-8" defer></script>
+  <script src="spells.js?v=20261218-8" defer></script>
+  <script src="relics.js?v=20261218-8" defer></script>
+  <script src="pets.js?v=20261218-8" defer></script>
+  <script src="beastfx.js?v=20261218-8" defer></script>
+  <script src="beastmagic.js?v=20261218-8" defer></script>
+  <script src="spellfx.js?v=20261218-8" defer></script>
+  <script src="conjure.js?v=20261218-8" defer></script>
+  <script src="magic.js?v=20261218-8" defer></script>
 </body>
 </html>
