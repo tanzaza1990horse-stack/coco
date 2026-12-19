@@ -35,7 +35,7 @@
   async function loadStory(storyId) {
     if (storyCache[storyId]) return storyCache[storyId];
     if (!mapData) {
-      const res = await fetch('assets/map/mapdata.json?v=20261213-8');
+      const res = await fetch('assets/map/mapdata.json?v=20261219-4');
       if (!res.ok) throw new Error('mapdata ' + res.status);
       mapData = await res.json();
     }
@@ -247,10 +247,14 @@
 
   function degradeIfNoMic() {
     const asr = A();
-    if (asr && asr.canMic()) return;
+    if (!asr) return;
+    const gate = asr.heavy ? asr.heavy() : { ok: true, why: '' };
+    const why = !asr.canMic() ? '🔇 这台设备用不了麦克风'
+      : !gate.ok ? `🔇 ${gate.why}` : null;
+    if (!why) return;
     const note = $('#bmNote');
     note.hidden = false;
-    note.textContent = '🔇 这台设备用不了麦克风，可以点「听一遍」跟着念；魔法能量要靠读准发音才能累积。';
+    note.textContent = `${why}，可以点「听一遍」跟着念；魔法能量要靠读准发音才能累积。`;
     for (let k = 0; k < (lines || []).length; k++) {
       const mic = $(`#bmLine${k} [data-read]`);
       if (mic) { mic.disabled = true; mic.dataset.blocked = '1'; }

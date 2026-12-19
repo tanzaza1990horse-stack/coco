@@ -1,0 +1,9 @@
+# Cloudflare Workers 静态资源响应头：本文件由平台读取，不会作为资源返回给浏览器。
+# 听取模型（51MB）与推理运行时（transformers.js / onnxruntime wasm）按内容版本发布：
+# 升级任一片时要一并改掉文件名、asr.js 里的 DISK_CACHE 名 —— 只换内容不换名字，
+# 老用户会一直命中这里的长缓存。反过来，长缓存省下的是每次重进关卡重拉 51MB 并重新分配，
+# 手机浏览器（尤其华为）很容易在重复加载的那一下被系统杀掉渲染进程。
+/assets/whisper/*
+  Cache-Control: public, max-age=2592000
+/assets/vendor/*
+  Cache-Control: public, max-age=2592000

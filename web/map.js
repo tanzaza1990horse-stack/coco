@@ -36,7 +36,7 @@
     const k = GLOSS_KEY(word);
     return gloss[k] || gloss[k.replace(/'s$/, '')] || '';
   }
-  fetch('assets/map/glossary.json?v=20261219-1')
+  fetch('assets/map/glossary.json?v=20261219-4')
     .then(r => { if (!r.ok) throw new Error('gloss http ' + r.status); return r.json(); })
     .then(j => { gloss = (j && j.w) || null; })
     .catch(e => console.warn('[coco] 词表加载失败（点词只朗读不释义）:', e));
@@ -493,7 +493,8 @@
 
   /* ---------------- 语音作答：题目朗读 + 念对才算通过 ---------------- */
   let forceClick = false;                       // 演示/测试用：关掉语音作答走点选
-  const voiceCapable = () => !forceClick && !!asr() && asr().canMic() && !asr().failed;
+  const voiceCapable = () => !!asr() && asr().canMic() && !asr().failed && asr().heavy().ok
+    && !forceClick;
   const isBuild = q => q.type === 'word_builder' || q.type === 'sentence_order';
   const answerWords = q => q.type === 'sentence_order'
     ? (q.order || String(q.correct || '').split(/\s+/))
@@ -506,11 +507,18 @@
     return String(q.question || '');
   }
   function newVoice() {
+    const A = asr();
     lesson.v = { click: !voiceCapable(), busy: false, ready: false, miss: 0 };
-    if (!lesson.v.click) {
-      const A = asr();
-      if (!A.promise) A.init().catch(() => setClickMode('听取模型没能加载，改用点选作答'));
+    if (lesson.v.click) {
+      /* 被门控挡下时得说清为什么没有 🎙，不然家长以为站点坏了 */
+      const gate = A && A.heavy && A.heavy();
+      if (gate && !gate.ok && A.canMic()) lesson.v.tip = gate.why + '（朗读照常）';
+      return;
     }
+    if (A.promise) return;
+    /* 开场朗读和地图重绘正占着内存与主线程，此时再拉 51MB 模型是华为上最容易被杀的一下，挪到空闲帧 */
+    const warm = () => A.init().catch(() => setClickMode('听取模型没能加载，改用点选作答'));
+    (window.requestIdleCallback || (cb => setTimeout(cb, 1500)))(warm, { timeout: 6000 });
   }
   function askQuestion(q) {
     const t = promptSpeech(q);
@@ -710,6 +718,7 @@
     }
     renderDots();
     syncVoiceBar(q);
+    if (lesson.v.tip) { say(lesson.v.tip, 'tip'); delete lesson.v.tip; }
     askQuestion(q);
   }
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -888,9 +897,9 @@
   }
 
   Promise.all([
-    fetch('assets/map/mapdata.json?v=20261219-1')
+    fetch('assets/map/mapdata.json?v=20261219-4')
       .then(r => { if (!r.ok) throw new Error('map http ' + r.status); return r.json(); }),
-    fetch('assets/map/pepdata.json?v=20261219-1')
+    fetch('assets/map/pepdata.json?v=20261219-4')
       .then(r => { if (!r.ok) throw new Error('pep http ' + r.status); return r.json(); })
       .catch(e => { console.warn('[coco] 人教 PEP 同步线路加载失败，仅保留冒险线路:', e); return null; }),
   ])

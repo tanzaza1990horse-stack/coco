@@ -249,33 +249,96 @@
 
   /* ---------------- Whisper 加载（模型与运行时均自托管） ---------------- */
   const state = { promise: null, failed: false, note: '' };
+  /* 模型落盘缓存名：换模型或改分片切法时一并改掉，否则老用户会一直命中旧缓存 */
+  const DISK_CACHE = 'coco-whisper-v1';
+  const MERGED_NAME = 'decoder_model_merged_quantized.onnx';
+
+  /* ---------------- 弱设备门控 ----------------
+     51MB 权重加上推理峰值会顶穿手机浏览器给单个标签页的内存上限，华为上的表现就是听读时页面被系统关掉。
+     deviceMemory 只分档（6GB 的机器也报 4），拿它当唯一判据必然误伤，所以主判据换成「上次是不是死在加载/识别里」：
+     正常离开页面会写下 idle 留痕，渲染进程被强杀时 JS 来不及留痕，下次进来就看到上轮停在 load 或 run。
+     攒够两次就把语音打分关掉（朗读、点选都不受影响），家长可用 ?asr=on 强行恢复。 */
+  const GUARD_KEY = 'coco-asr-guard-v1';
+  const STRIKES = 2;
+  let guard = {};
+  try { guard = JSON.parse(localStorage.getItem(GUARD_KEY) || '{}') || {}; } catch { guard = {}; }
+  if (guard.phase === 'load' || guard.phase === 'run') {
+    guard.kills = (guard.kills || 0) + 1;
+    if (guard.kills >= STRIKES) guard.off = true;
+    /* 记账后立刻归位，否则同一次崩溃会被后面每次刷新重复计数 */
+    guard.phase = 'idle';
+  }
+  if (guard.phase == null) guard.phase = 'idle';
+  /* 手动开关：?asr=off 强制只点选，?asr=on 忽略历史崩溃重新启用 */
+  const FORCE = (new URLSearchParams(location.search).get('asr') || '').toLowerCase();
+  if (FORCE === 'on') { guard.off = false; guard.kills = 0; }
+  const flush = () => { try { localStorage.setItem(GUARD_KEY, JSON.stringify(guard)); } catch { /* 隐私模式下只剩内存判据 */ } };
+  flush();
+  const mark = p => { guard.phase = p; flush(); };
+  addEventListener('pagehide', () => { if (guard.phase === 'load' || guard.phase === 'run') mark('idle'); });
+  function heavy() {
+    if (FORCE === 'off') return { ok: false, why: '已按 ?asr=off 关闭语音打分' };
+    if (guard.off) return { ok: false, why: '这台设备上次加载听取模型时页面被系统关掉了，已停用语音打分' };
+    const mem = navigator.deviceMemory || 0;
+    if (/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '') && mem && mem <= 2) {
+      return { ok: false, why: '这台手机运行内存偏小，已停用语音打分' };
+    }
+    if (navigator.connection && navigator.connection.saveData) return { ok: false, why: '系统开着省流量，先不下 51MB 听取模型' };
+    return { ok: true, why: mem ? `本机内存约 ${mem}GB` : '取不到内存参数，按可用处理' };
+  }
+
   function init() {
     if (!state.promise) {
+      const gate = heavy();
+      if (!gate.ok) { state.note = gate.why; return Promise.reject(new Error('gated: ' + gate.why)); }
       state.promise = (async () => {
+        mark('load');
         const { pipeline, env } = await import(new URL('assets/vendor/transformers.min.js', document.baseURI).href);
         env.allowRemoteModels = false;
         env.allowLocalModels = true;
-        env.useBrowserCache = false;
         env.localModelPath = new URL('assets/whisper/', document.baseURI).href;
         env.backends.onnx.wasm.wasmPaths = new URL('assets/vendor/', document.baseURI).href;
         env.backends.onnx.wasm.numThreads = 1;
-        // decoder 单文件超 Cloudflare 静态资源 25MiB 上限，拆成两片在此拼回
+        /* decoder 单文件超 Cloudflare 静态资源 25MiB 上限，拆成两片在此拼回。
+           原先两片各 arrayBuffer 再拼成一个大 Uint8Array，同一份权重瞬时堆里存在三份，
+           手机浏览器就是在这一步被系统杀掉渲染进程，所以改走 Blob 视图（只持引用、不合并）。 */
+        const base = new URL('assets/whisper/whisper-tiny.en/onnx/', document.baseURI).href;
+        const mergedBlob = async () => {
+          const parts = [];
+          for (const n of ['decoder.part0', 'decoder.part1']) {
+            const r = await fetch(base + n);
+            if (!r.ok) throw new Error('model part missing: ' + n);
+            parts.push(await r.blob());
+          }
+          return new Blob(parts, { type: 'application/octet-stream' });
+        };
+        /* 51MB 权重只在本机磁盘存一份，重进页面不再重新下载与重新分配。
+           transformers.js 里 customCache 与 useBrowserCache 互斥（前者启用后不再看后者），
+           所以由 customCache 直接代理 Cache API。 */
+        let disk = null;
+        try { if (typeof caches !== 'undefined') disk = await caches.open(DISK_CACHE); } catch { disk = null; }
+        env.useBrowserCache = false;
         env.useCustomCache = true;
         env.customCache = {
           async match(url) {
-            if (!String(url).endsWith('onnx/decoder_model_merged_quantized.onnx')) return undefined;
-            const base = new URL('assets/whisper/whisper-tiny.en/onnx/', document.baseURI).href;
-            const bufs = await Promise.all(['decoder.part0', 'decoder.part1'].map(async n => {
-              const r = await fetch(base + n);
-              if (!r.ok) throw new Error('model part missing: ' + n);
-              return r.arrayBuffer();
-            }));
-            const out = new Uint8Array(bufs[0].byteLength + bufs[1].byteLength);
-            out.set(new Uint8Array(bufs[0]), 0);
-            out.set(new Uint8Array(bufs[1]), bufs[0].byteLength);
-            return new Response(out, { headers: { 'Content-Type': 'application/octet-stream' } });
+            const u = String(url);
+            if (!u.endsWith(MERGED_NAME)) return disk ? disk.match(u).catch(() => undefined) : undefined;
+            if (disk) {
+              const hit = await disk.match(u).catch(() => undefined);
+              if (hit) return hit;
+            }
+            const blob = await mergedBlob();
+            /* 显式给出长度：读取端按 Content-Length 一次分配，否则会按分片反复扩容复制整份权重 */
+            const head = { 'Content-Type': 'application/octet-stream', 'Content-Length': String(blob.size) };
+            if (disk) disk.put(u, new Response(blob, { headers: head })).catch(() => {});
+            return new Response(blob, { headers: head });
           },
-          async put() {},
+          async put(url, res) {
+            if (!disk) return;
+            const u = String(url);
+            if (u.endsWith(MERGED_NAME)) return;   // 两片已在磁盘上，合并体不再存第二份
+            try { await disk.put(u, res); } catch { /* 配额不够就不缓存，不影响本次加载 */ }
+          },
         };
         return pipeline('automatic-speech-recognition', 'whisper-tiny.en', {
           quantized: true,
@@ -284,7 +347,13 @@
             if (p.status === 'progress' && p.total) state.note = `听取模型加载 ${Math.round(p.loaded / p.total * 100)}%`;
           },
         });
-      })().catch(err => { state.failed = true; console.warn('[coco] Whisper 加载失败:', err && err.message || err); throw err; });
+      })().then(pipe => { mark('idle'); return pipe; })
+        .catch(err => {
+          mark('idle');
+          state.failed = true;
+          console.warn('[coco] Whisper 加载失败:', err && err.message || err);
+          throw err;
+        });
     }
     return state.promise;
   }
@@ -298,7 +367,10 @@
     const src = off.createBufferSource();
     src.buffer = audio; src.connect(off.destination); src.start();
     const rendered = await off.startRendering();
-    const out = await asr(rendered.getChannelData(0));
+    /* 推理期才是内存真正见顶的一段，留痕范围要盖住它，不然崩溃现场落在 idle 上就记不到 */
+    mark('run');
+    let out;
+    try { out = await asr(rendered.getChannelData(0)); } finally { mark('idle'); }
     return String(out.text || '').trim();
   }
   /* blob → 转写 → 判定（识别失败返回 null，由调用方降级） */
@@ -368,7 +440,8 @@
 
   window.CoCoASR = {
     PASS, FULL, norm, words, tokenize, sim, dist, align, judge, closest,
-    init, transcribe, hear, capture, canMic,
+    init, transcribe, hear, capture, canMic, heavy,
+    get guard() { return Object.assign({}, guard); },
     get failed() { return state.failed; },
     get note() { return state.note; },
     get promise() { return state.promise; },

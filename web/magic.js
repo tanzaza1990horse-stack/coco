@@ -298,6 +298,9 @@
     mic.stream = stream; mic.chunks = []; mic.env = []; mic.blob = null;
     mic.bursts = 0; mic.inBurst = false; mic.spoken = false;
     mic.mode = ASR.failed ? 'offline' : 'whisper';
+    /* 弱设备门控命中时直接走离线节奏估算，连模型都不碰 */
+    const gate = ASR.heavy ? ASR.heavy() : { ok: true, why: '' };
+    if (!gate.ok) mic.mode = 'offline';
     try {
       mic.ctx = new (window.AudioContext || window.webkitAudioContext)();
       const src = mic.ctx.createMediaStreamSource(stream);
@@ -324,9 +327,10 @@
     phase = 'listening'; syncCastBtn();
     $('#spellStage').classList.add('is-casting');
     buildMeter(); setMode();
-    setLive(mic.mode === 'whisper' && !ASR.promise && !ASR.failed
-      ? '正在听…首次需加载本地听取模型，念完稍等片刻'
-      : '正在听…挥动魔法棒，大声念出咒语吧');
+    let live = '正在听…挥动魔法棒，大声念出咒语吧';
+    if (mic.mode === 'whisper' && !ASR.promise && !ASR.failed) live = '正在听…首次需加载本地听取模型，念完稍等片刻';
+    else if (mic.mode !== 'whisper' && !ASR.failed) live = gate.why + '，按节奏念完整句即可';
+    setLive(live);
     levelLoop();
     if (mic.mode === 'whisper') {
       asrInit().catch(() => {
