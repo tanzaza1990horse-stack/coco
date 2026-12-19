@@ -1,0 +1,65 @@
+/* ============================================================
+   CoCo Orange · 动画角样式（配合 watch.js）
+   沿用站内奶油橙主题变量；卡片为纯链接，不含任何第三方播放器。
+   ============================================================ */
+
+.watch-section { margin: 26px 0 4px; }
+.watch-intro { font-size: 13.5px; line-height: 1.8; color: var(--site-muted); background: #FFF8EA; border: 1px dashed #E4D5BC; border-radius: 16px; padding: 13px 16px; }
+.watch-intro strong { color: var(--coco-plum); }
+.watch-progress { font-size: 13px; font-weight: 800; color: var(--site-muted); }
+.watch-progress strong { color: #B4531F; font-size: 17px; }
+.watch-hint { margin: 10px 0 0; font-size: 13px; color: var(--site-muted); }
+
+.watch-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 12px; }
+.w-tab { font: inherit; font-size: 13px; font-weight: 900; padding: 8px 14px; border-radius: 999px; cursor: pointer; border: 1px solid #E4D5BC; background: #FFFDF8; color: var(--coco-plum); display: inline-flex; align-items: center; gap: 6px; min-height: 38px; }
+.w-tab.is-on { background: linear-gradient(135deg, var(--coco-amber), var(--coco-orange)); color: #3A2410; border-color: transparent; box-shadow: 0 6px 16px rgba(255,159,28,.28); }
+.w-tab-n { font-size: 11px; font-weight: 800; padding: 1px 7px; border-radius: 999px; background: rgba(58,36,16,.10); }
+
+.watch-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.w-card { background: var(--site-surface); border: 1px solid var(--site-border); border-radius: 20px; padding: 15px 16px 14px; display: flex; flex-direction: column; gap: 6px; }
+.w-card.is-done { border-color: #F2C97A; background: linear-gradient(180deg, #FFFBF0, #FFF6E2); }
+.w-card-top { display: flex; align-items: center; gap: 8px; }
+.w-badge { font-size: 11px; font-weight: 900; padding: 3px 9px; border-radius: 999px; background: var(--coco-teal); color: #fff; }
+.w-age { font-size: 11.5px; font-weight: 700; color: var(--site-muted); }
+.w-tick { margin-left: auto; font-size: 11px; font-weight: 900; color: #1B6B3C; }
+.w-title { margin: 2px 0 0; font-size: 16.5px; font-weight: 900; color: var(--site-fg); }
+.w-title-cn { margin: 0; font-size: 13px; font-weight: 700; color: var(--coco-plum); }
+.w-meta { margin: 2px 0 0; display: flex; flex-wrap: wrap; gap: 5px; }
+.w-chip { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: #F6EBD8; color: #6B5344; }
+.w-why { margin: 6px 0 0; font-size: 13.5px; line-height: 1.75; color: #5C463A; }
+.w-topics { margin: 8px 0 0; display: flex; flex-wrap: wrap; gap: 5px; }
+.w-chip-topic { background: #FFF3DF; border: 1px solid #F2E2C6; }
+.w-foot { margin-top: auto; padding-top: 12px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.w-go { font-size: 13px; font-weight: 900; padding: 8px 13px; border-radius: 999px; text-decoration: none; background: var(--coco-plum); color: #FFF6E2; min-height: 36px; display: inline-flex; align-items: center; }
+.w-go:hover { background: var(--coco-plum-deep); }
+.w-go-search { background: #F6EBD8; color: #6B5344; cursor: help; }
+.w-go-search b { font-weight: 900; color: #A8500F; }
+.w-btn { font: inherit; font-size: 13px; font-weight: 900; padding: 8px 13px; border-radius: 999px; cursor: pointer; min-height: 36px; border: 1px solid transparent; background: linear-gradient(135deg, var(--coco-amber), var(--coco-orange)); color: #3A2410; margin-left: auto; }
+.w-btn[aria-pressed="true"] { background: #FFFDF8; color: #1B6B3C; border-color: #CFE3D2; }
+.w-error { grid-column: 1 / -1; font-size: 13px; color: var(--site-muted); background: #FFF8EA; border: 1px dashed #E4D5BC; border-radius: 14px; padding: 14px 16px; }
+
+.watch-stickers { margin: 18px 0 0; }
+.watch-stickers[hidden] { display: none; }
+.w-sticker-title { margin: 0 0 8px; font-size: 13.5px; font-weight: 900; color: var(--coco-plum); }
+.w-sticker-title span { margin-left: 8px; font-size: 11.5px; font-weight: 700; color: var(--site-muted); }
+.w-sticker-row { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+.w-sticker { background: #FFFDF8; border: 1px solid var(--site-border); border-radius: 14px; padding: 8px 6px; text-align: center; opacity: .38; }
+.w-sticker span { display: block; font-size: 21px; }
+.w-sticker em { display: block; margin-top: 3px; font-style: normal; font-size: 10.5px; font-weight: 800; color: var(--site-muted); line-height: 1.3; }
+.w-sticker.is-on { opacity: 1; border-color: #F2C97A; background: linear-gradient(180deg, #FFFBF0, #FFF3D9); box-shadow: 0 4px 12px rgba(255,159,28,.16); }
+.w-sticker.is-on em { color: #A8500F; }
+
+.watch-note { margin: 14px 0 0; font-size: 12px; line-height: 1.8; color: var(--site-muted); }
+.watch-note a { color: var(--coco-teal-deep); font-weight: 800; }
+
+@media (max-width: 1080px) {
+  .watch-grid { grid-template-columns: repeat(2, 1fr); }
+  .w-sticker-row { grid-template-columns: repeat(5, 1fr); }
+}
+@media (max-width: 680px) {
+  .watch-grid { grid-template-columns: 1fr; }
+  .w-sticker-row { grid-template-columns: repeat(3, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .w-tab.is-on, .w-card.is-done, .w-sticker.is-on { box-shadow: none; }
+}

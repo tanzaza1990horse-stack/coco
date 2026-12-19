@@ -20,6 +20,38 @@
 }
 .map-intro strong { color: var(--coco-plum); }
 
+/* ---------------- 线路开关（冒险 / 人教 PEP） ---------------- */
+.map-tracks {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 12px 0 0;
+}
+.map-track {
+  flex: 1 1 200px;
+  text-align: left;
+  border: 2px solid var(--site-border);
+  background: #FFF9EE;
+  border-radius: 16px;
+  padding: 9px 14px;
+  font-family: inherit;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  transition: transform .15s, border-color .15s, box-shadow .15s;
+}
+.map-track:hover { transform: translateY(-2px); border-color: var(--coco-plum); }
+.map-track.is-active {
+  background: linear-gradient(135deg, var(--coco-plum), #7b4b9c);
+  border-color: transparent;
+  color: #fff;
+  box-shadow: 0 8px 18px rgba(106, 62, 139, .3);
+}
+.mtk-name { font-weight: 800; font-size: .95rem; color: inherit; }
+.mtk-sub { font-size: .76rem; opacity: .8; }
+.map-tracks + .map-tabs { margin-top: 10px; }
+
 /* ---------------- 区域选项卡 ---------------- */
 .map-tabs {
   display: flex;
@@ -149,6 +181,8 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+/* 人教线路一课一名，单元名偏长（如「艺术展是什么时候」），允许折两行而不是截断 */
+.map-canvas[data-track="pep"] .mn-cap { max-width: 96px; white-space: normal; line-height: 1.15; overflow: visible; }
 
 @keyframes mapPulse {
   0%, 100% { box-shadow: 0 6px 14px rgba(122, 74, 34, .22), 0 0 0 0 rgba(255, 159, 28, .45); }
@@ -377,6 +411,8 @@
 @media (max-width: 640px) {
   .map-section { padding: 18px 14px; }
   .mn-cap { display: none; }
+  /* 人教线路一课一单元，窄屏也要看得见是哪一课 */
+  .map-canvas[data-track="pep"] .mn-cap { display: block; max-width: 84px; font-size: .68rem; }
   .map-node { width: 64px; }
   .mn-face { width: 48px; height: 48px; font-size: 1.45rem; }
   .map-node.is-boss .mn-face { width: 58px; height: 58px; }

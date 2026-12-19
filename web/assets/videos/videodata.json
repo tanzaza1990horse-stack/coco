@@ -1,0 +1,442 @@
+{
+  "attribution": "动画角仅登记公开可访问的官方入口，站内不内嵌任何第三方播放器、不加载任何外部脚本、不记录观看行为。链接核实日期：2026-12-18。已剔除不可信域名：storylineonline.org 与 storylineonline.top 为仿冒站（官方只有 storylineonline.net），beatbugs.com 已过期并被垃圾内容占用。",
+  "levels": {
+    "ears": {
+      "name": "磨耳朵",
+      "age": "2–6 岁",
+      "hint": "不用听懂，先让英语的声音和画面黏在一起"
+    },
+    "phonics": {
+      "name": "拼读起步",
+      "age": "5–7 岁",
+      "hint": "开始把听到的音和字母对上"
+    },
+    "story": {
+      "name": "故事与学科",
+      "age": "7–10 岁",
+      "hint": "能整段听懂，开始用英语学东西"
+    }
+  },
+  "topics": {
+    "Animals": "🐘",
+    "The body and the face": "🙂",
+    "Clothes": "👕",
+    "Colours": "🎨",
+    "Family & friends": "👪",
+    "Food & drink": "🍎",
+    "Health": "🩹",
+    "Materials": "🧱",
+    "Numbers": "🔢",
+    "Places & directions": "🧭",
+    "School": "✏️",
+    "Sports & leisure": "⚽",
+    "Time": "⏰",
+    "Toys": "🧸",
+    "Transport": "🚌",
+    "Weather": "🌦️",
+    "Work": "👷",
+    "The world around us": "🌍"
+  },
+  "items": [
+    {
+      "id": "supersimple",
+      "title": "Super Simple Songs",
+      "titleCn": "超级简单儿歌",
+      "level": "ears",
+      "accent": "美式",
+      "len": "每集 2–4 分钟",
+      "verified": "2026-12-18",
+      "topics": [
+        "Colours",
+        "Numbers",
+        "Food & drink",
+        "Animals",
+        "The body and the face",
+        "Transport",
+        "Weather"
+      ],
+      "mode": "link",
+      "url": "https://supersimple.com/",
+      "why": "语速慢、一句配一个动作，歌词几乎就是剑桥 YLE 的主题词表，官网还发免费歌词与涂色页。"
+    },
+    {
+      "id": "bouncepatrol",
+      "title": "Bounce Patrol",
+      "titleCn": "蹦蹦家族儿歌",
+      "level": "ears",
+      "accent": "澳式",
+      "len": "每集 2–3 分钟",
+      "verified": "2026-12-18",
+      "topics": [
+        "Animals",
+        "The body and the face",
+        "Colours",
+        "Numbers",
+        "Sports & leisure"
+      ],
+      "mode": "link",
+      "url": "https://www.bouncepatrol.com/",
+      "why": "真人穿玩偶服又唱又跳，动作词（jump / clap / stomp）出现密度极高，适合边看边动。"
+    },
+    {
+      "id": "pinkfong",
+      "title": "Pinkfong · Baby Shark",
+      "titleCn": "碰碰狐 · 鲨鱼宝宝",
+      "level": "ears",
+      "accent": "美式为主",
+      "len": "每集 1–3 分钟",
+      "verified": "2026-12-18",
+      "topics": [
+        "Family & friends",
+        "Numbers",
+        "Animals",
+        "Colours"
+      ],
+      "mode": "link",
+      "url": "https://www.pinkfong.com/en",
+      "why": "重复度最高的入门素材，家庭成员称呼与数数歌循环快；缺点是节奏强、容易只想跟着蹦。"
+    },
+    {
+      "id": "blippi",
+      "title": "Blippi",
+      "titleCn": "布利比实景认物",
+      "level": "ears",
+      "accent": "美式",
+      "len": "每集 8–15 分钟",
+      "verified": "2026-12-18",
+      "topics": [
+        "Colours",
+        "Numbers",
+        "Transport",
+        "Clothes",
+        "Places & directions"
+      ],
+      "mode": "link",
+      "url": "https://www.blippi.com/",
+      "why": "真人在游乐场、超市、工地里指着实物说单词，等于把 YLE 的 Places / Transport 主题拍成了外景课。"
+    },
+    {
+      "id": "peppapig",
+      "title": "Peppa Pig",
+      "titleCn": "小猪佩奇",
+      "level": "ears",
+      "accent": "英式",
+      "len": "每集 5 分钟",
+      "verified": "2026-12-18",
+      "topics": [
+        "Family & friends",
+        "Clothes",
+        "Food & drink",
+        "Toys",
+        "Weather",
+        "Work"
+      ],
+      "mode": "link",
+      "url": "https://www.peppapig.com/en-us/",
+      "why": "句子基本 5–8 个词、英音清晰、生活场景重复率高；国内主流平台有正版引进，是最容易坚持看完的一部。"
+    },
+    {
+      "id": "puffinrock",
+      "title": "Puffin Rock",
+      "titleCn": "海鹦小岛",
+      "level": "ears",
+      "accent": "英式/爱尔兰",
+      "len": "每集 7–10 分钟",
+      "verified": "2026-12-18",
+      "topics": [
+        "Animals",
+        "Weather",
+        "Places & directions",
+        "The world around us"
+      ],
+      "mode": "link",
+      "url": "https://puffinrock.com/",
+      "why": "旁白语速是这些片子里最慢的一档，讲小岛上的动物日常，自然主题词汇顺手就记住了。"
+    },
+    {
+      "id": "alphablocks",
+      "title": "Alphablocks",
+      "titleCn": "字母积木",
+      "level": "phonics",
+      "accent": "英式",
+      "len": "每集 10 分钟",
+      "verified": "2026-12-18",
+      "topics": [
+        "Colours",
+        "School",
+        "The world around us"
+      ],
+      "mode": "search",
+      "search": "Alphablocks 字母积木",
+      "where": "境内可及渠道需自行搜索（BBC CBeebies 出品，官方站在英国网络域内）",
+      "why": "26 个字母小人握手把音拼成单词，演的就是系统式综合拼读（SSP）的解码过程——和英国 DfE 验证清单同一套逻辑，最值得优先找片源的一部。"
+    },
+    {
+      "id": "numberblocks",
+      "title": "Numberblocks",
+      "titleCn": "数字积木",
+      "level": "phonics",
+      "accent": "英式",
+      "len": "每集 10 分钟",
+      "verified": "2026-12-18",
+      "topics": [
+        "Numbers",
+        "School"
+      ],
+      "mode": "search",
+      "search": "Numberblocks 数字积木",
+      "where": "境内可及渠道需自行搜索（BBC CBeebies 出品）",
+      "why": "同一制作方，把数量、加减、倍数画成会变形的方块，英语和数学一起启蒙。"
+    },
+    {
+      "id": "jackhartmann",
+      "title": "Jack Hartmann Kids Music",
+      "titleCn": "杰克哈特曼儿歌",
+      "level": "phonics",
+      "accent": "美式",
+      "len": "每首 2–4 分钟",
+      "verified": "2026-12-18",
+      "topics": [
+        "School",
+        "Numbers",
+        "The body and the face",
+        "Sports & leisure"
+      ],
+      "mode": "link",
+      "url": "https://jackhartmann.com/",
+      "why": "小学老师写的拼读与高频词歌，官网按技能分类，配套练习纸能直接打印。"
+    },
+    {
+      "id": "storyline-rainbowfish",
+      "title": "The Rainbow Fish",
+      "titleCn": "彩虹鱼（明星朗读）",
+      "level": "story",
+      "accent": "美式",
+      "len": "约 10 分钟",
+      "verified": "2026-12-18",
+      "topics": [
+        "Colours",
+        "Animals",
+        "Family & friends"
+      ],
+      "mode": "link",
+      "url": "https://storylineonline.net/books/the-rainbow-fish",
+      "why": "Storyline Online 由 SAG-AFTRA 基金会运营、免费无广告，请演员朗读绘本并配教师活动单；这部颜色词密集。"
+    },
+    {
+      "id": "storyline-broom",
+      "title": "Room on the Broom",
+      "titleCn": "女巫扫帚（明星朗读）",
+      "level": "story",
+      "accent": "英式",
+      "len": "约 13 分钟",
+      "verified": "2026-12-18",
+      "topics": [
+        "Animals",
+        "Weather",
+        "Transport",
+        "Clothes"
+      ],
+      "mode": "link",
+      "url": "https://storylineonline.net/books/room-on-the-broom",
+      "why": "Kate Winslet 朗读，韵脚工整、动物一个接一个上车，是这些朗读视频里最好跟读的一本。"
+    },
+    {
+      "id": "storyline-peter",
+      "title": "The Tale of Peter Rabbit",
+      "titleCn": "彼得兔的故事（明星朗读）",
+      "level": "story",
+      "accent": "英式",
+      "len": "约 12 分钟",
+      "verified": "2026-12-18",
+      "topics": [
+        "Animals",
+        "Places & directions",
+        "Food & drink"
+      ],
+      "mode": "link",
+      "url": "https://storylineonline.net/books/peter-rabbit",
+      "why": "Rose Byrne 朗读，词汇落在花园、菜畦与衣物上，正好补 YLE 的 Places & directions 主题。"
+    },
+    {
+      "id": "storyline-stone",
+      "title": "Stone Soup",
+      "titleCn": "石头汤（明星朗读）",
+      "level": "story",
+      "accent": "美式",
+      "len": "约 11 分钟",
+      "verified": "2026-12-18",
+      "topics": [
+        "Food & drink",
+        "Family & friends",
+        "Materials"
+      ],
+      "mode": "link",
+      "url": "https://storylineonline.net/books/stone-soup",
+      "why": "Kathy Bates 朗读，食物名与「分享」这条主线，和站内魔法地图的故事讲法很接近。"
+    },
+    {
+      "id": "storyline-emptypot",
+      "title": "The Empty Pot",
+      "titleCn": "空花盆（明星朗读）",
+      "level": "story",
+      "accent": "美式",
+      "len": "约 10 分钟",
+      "verified": "2026-12-18",
+      "topics": [
+        "The world around us",
+        "Family & friends"
+      ],
+      "mode": "link",
+      "url": "https://storylineonline.net/books/the-empty-pot",
+      "why": "Rami Malek 朗读的中国民间故事，讲诚实；对国内孩子既有熟悉感，又刚好是最短的英文文本之一。"
+    },
+    {
+      "id": "storyline-lion",
+      "title": "Library Lion",
+      "titleCn": "图书馆狮子（明星朗读）",
+      "level": "story",
+      "accent": "美式",
+      "len": "约 9 分钟",
+      "verified": "2026-12-18",
+      "topics": [
+        "School",
+        "Places & directions",
+        "Animals",
+        "Health"
+      ],
+      "mode": "link",
+      "url": "https://storylineonline.net/books/library-lion",
+      "why": "规则、场所与情绪词的自然语境；讲完可以直接问孩子「what is quiet?」当口语练习。"
+    },
+    {
+      "id": "storyline-stellaluna",
+      "title": "Stellaluna",
+      "titleCn": "星月蝙蝠（明星朗读）",
+      "level": "story",
+      "accent": "美式",
+      "len": "约 12 分钟",
+      "verified": "2026-12-18",
+      "topics": [
+        "Animals",
+        "The body and the face",
+        "Time",
+        "The world around us"
+      ],
+      "mode": "link",
+      "url": "https://storylineonline.net/books/stellaluna",
+      "why": "蝙蝠与鸟窝的比较，天然带出 body parts 和 night/day 这类 YLE 主题词。"
+    },
+    {
+      "id": "octonauts",
+      "title": "Octonauts",
+      "titleCn": "章鱼堡",
+      "level": "story",
+      "accent": "英式",
+      "len": "每集 11 分钟",
+      "verified": "2026-12-18",
+      "topics": [
+        "Animals",
+        "Places & directions",
+        "The world around us",
+        "Transport"
+      ],
+      "mode": "link",
+      "url": "https://www.octonauts.com/",
+      "why": "每集救一种海洋生物，句式固定（This is a… / It has got…），跟读门槛低、学科词多。"
+    },
+    {
+      "id": "bluey",
+      "title": "Bluey",
+      "titleCn": "布鲁伊",
+      "level": "story",
+      "accent": "澳式",
+      "len": "每集 7 分钟",
+      "verified": "2026-12-18",
+      "topics": [
+        "Family & friends",
+        "Sports & leisure",
+        "Toys",
+        "Places & directions"
+      ],
+      "mode": "link",
+      "url": "https://www.bluey.tv/",
+      "why": "娱乐价值最高、亲子口碑最好，但语速偏快、笑点常在家长这边——建议放在已经能听懂 Peppa 之后。"
+    },
+    {
+      "id": "natgeokids",
+      "title": "National Geographic Kids",
+      "titleCn": "国家地理少儿版",
+      "level": "story",
+      "accent": "美式",
+      "len": "短片 1–5 分钟",
+      "verified": "2026-12-18",
+      "topics": [
+        "Animals",
+        "The world around us",
+        "Places & directions",
+        "Work"
+      ],
+      "mode": "link",
+      "url": "https://www.natgeokids.com/uk/",
+      "why": "动物冷知识短片 + 图文，适合把它当「今日一词」的来源，句子比动画片里的更书面。"
+    },
+    {
+      "id": "storybots",
+      "title": "Ask the StoryBots",
+      "titleCn": "故事机器人问答",
+      "level": "story",
+      "accent": "美式",
+      "len": "每集 13 分钟",
+      "verified": "2026-12-18",
+      "topics": [
+        "The world around us",
+        "Materials",
+        "Health",
+        "Numbers"
+      ],
+      "mode": "search",
+      "search": "Ask the StoryBots 故事机器人",
+      "where": "境内可及渠道需自行搜索（Netflix 原创）",
+      "why": "孩子式的提问驱动（为什么天是蓝的），语速快、笑点密，适合当听力进阶材料而不是启蒙。"
+    },
+    {
+      "id": "danieltiger",
+      "title": "Daniel Tiger's Neighborhood",
+      "titleCn": "丹尼尔老虎",
+      "level": "ears",
+      "accent": "美式",
+      "len": "每集 12 分钟",
+      "verified": "2026-12-18",
+      "topics": [
+        "Family & friends",
+        "Health",
+        "School",
+        "The body and the face"
+      ],
+      "mode": "search",
+      "search": "Daniel Tiger 丹尼尔老虎",
+      "where": "境内可及渠道需自行搜索（PBS KIDS 出品）",
+      "why": "每集一句情绪口诀（When you feel… just take a breath），把Feelings 类词汇唱成固定句式。"
+    },
+    {
+      "id": "adatuin",
+      "title": "Ada Twist, Scientist",
+      "titleCn": "科学家阿达",
+      "level": "story",
+      "accent": "美式",
+      "len": "每集 12 分钟",
+      "verified": "2026-12-18",
+      "topics": [
+        "The world around us",
+        "Places & directions",
+        "Numbers",
+        "Materials"
+      ],
+      "mode": "search",
+      "search": "Ada Twist Scientist 科学家阿达",
+      "where": "境内可及渠道需自行搜索（Netflix 原创）",
+      "why": "提问—假设—实验的叙事结构，和站内「先读故事再答题」的闯关逻辑几乎同构。"
+    }
+  ]
+}

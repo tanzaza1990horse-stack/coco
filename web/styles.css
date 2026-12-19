@@ -920,6 +920,17 @@ section { scroll-margin-top: calc(var(--sp) + 12px); }
   .coins { flex-direction: row; gap: 5px; min-width: 0; padding: 8px 12px; }
   .coins-count { font-size: 16px; }
   .page { padding-bottom: 84px; }
+  /* 五个区块（含动画角）要在窄屏手机底栏里一屏放全，不再靠横向滚动找入口 */
+  @media (max-width: 430px) {
+    .sidebar { gap: 10px; padding: 7px 9px; }
+    .logo-mark { width: 36px; height: 36px; font-size: 19px; border-radius: 12px; }
+    .side-nav ul { gap: 2px; }
+    .side-nav a { min-width: 38px; padding: 5px 4px; }
+    .nav-ico { font-size: 17px; }
+    .nav-label { font-size: 9.5px; }
+    .coins { padding: 6px 9px; gap: 4px; }
+    .coins-count { font-size: 15px; }
+  }
   .banner { grid-template-columns: 1fr; }
   .banner-art { min-height: 150px; }
   .mascot { width: 170px; }

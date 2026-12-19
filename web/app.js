@@ -433,7 +433,7 @@
 
   /* ---------------- 侧栏导航高亮 ---------------- */
   const navLinks = $$('[data-nav]');
-  const sections = ['map', 'pets', 'magic', 'stars']
+  const sections = ['map', 'pets', 'magic', 'watch', 'stars']
     .map(id => document.getElementById(id)).filter(Boolean);
   const observer = new IntersectionObserver(entries => {
     entries.forEach(entry => {
