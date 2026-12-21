@@ -35,7 +35,7 @@
   async function loadStory(storyId) {
     if (storyCache[storyId]) return storyCache[storyId];
     if (!mapData) {
-      const res = await fetch('assets/map/mapdata.json?v=20261219-4');
+      const res = await fetch('assets/map/mapdata.json?v=20261220-2');
       if (!res.ok) throw new Error('mapdata ' + res.status);
       mapData = await res.json();
     }

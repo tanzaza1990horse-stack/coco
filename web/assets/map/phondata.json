@@ -1,0 +1,1127 @@
+{
+ "attribution": "Phonics sequence, letter sets (Set 1–5) and the decodable word/caption banks are adapted from \"Letters and Sounds: Principles and Practice of High Quality Phonics\" (DfE/HMT, 2007), Open Government Licence v3.0 — https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/ . All English texts, Chinese translations and exercises on this track are written by this site.",
+ "track": "phon",
+ "trackCn": "拼读岛",
+ "levels": [
+  {
+   "level": 16,
+   "name": "Phase One",
+   "nameCn": "小耳朵",
+   "badge": "阶段一",
+   "theme": "sound",
+   "track": "phon",
+   "gate": "last",
+   "intro": "先不碰字母：听环境音与乐器音、玩节奏押韵与头韵、练口头合成与切分。阶段一七个方面全覆盖，孩子能听出押韵、能把词拆成音，再进阶段二。",
+   "nodes": [
+    {
+     "id": "phon_p1_u1",
+     "storyId": "phon_p1_s1",
+     "type": "story",
+     "x": 248,
+     "y": 56,
+     "title": "Listen! What Can You Hear?",
+     "titleCn": "听一听",
+     "emoji": "👂",
+     "prereq": null
+    },
+    {
+     "id": "phon_p1_u2",
+     "storyId": "phon_p1_s2",
+     "type": "story",
+     "x": 92,
+     "y": 144,
+     "title": "Rhyme and Alliteration",
+     "titleCn": "押韵与开头音",
+     "emoji": "🎵",
+     "prereq": "phon_p1_u1"
+    },
+    {
+     "id": "phon_p1_u3",
+     "storyId": "phon_p1_s3",
+     "type": "story",
+     "x": 248,
+     "y": 232,
+     "title": "Blend It, Cut It",
+     "titleCn": "合成与切分",
+     "emoji": "🗣️",
+     "prereq": "phon_p1_u2"
+    }
+   ],
+   "stories": [
+    {
+     "id": "phon_p1_s1",
+     "title": "Listen! What Can You Hear?",
+     "titleCn": "听一听",
+     "paras": [
+      {
+       "t": "Listen! What can you hear?",
+       "zh": "听！你能听到什么？"
+      },
+      {
+       "t": "A bell goes ding, ding, ding.",
+       "zh": "铃儿叮、叮、叮地响。"
+      },
+      {
+       "t": "My drum goes boom, boom, boom.",
+       "zh": "我的鼓咚咚咚地响。"
+      },
+      {
+       "t": "Clap your hands. Tap your feet.",
+       "zh": "拍拍手，跺跺脚。"
+      },
+      {
+       "t": "Shh! That sound is very, very quiet.",
+       "zh": "嘘！那个声音很轻很轻。"
+      }
+     ],
+     "quiz": [
+      {
+       "type": "image_choice",
+       "question": "Which sound comes from a bell?",
+       "correct": "bell",
+       "options": [
+        {
+         "image": "🛎️",
+         "value": "bell",
+         "text": "Bell"
+        },
+        {
+         "image": "🥁",
+         "value": "drum",
+         "text": "Drum"
+        },
+        {
+         "image": "👏",
+         "value": "clap",
+         "text": "Clap"
+        }
+       ]
+      },
+      {
+       "type": "image_choice",
+       "question": "Which one is a body sound?",
+       "correct": "clap",
+       "options": [
+        {
+         "image": "👏",
+         "value": "clap",
+         "text": "Clap"
+        },
+        {
+         "image": "🚗",
+         "value": "car",
+         "text": "Car"
+        },
+        {
+         "image": "🐦",
+         "value": "bird",
+         "text": "Bird"
+        }
+       ]
+      },
+      {
+       "type": "sentence_order",
+       "question": "连成句子：拍拍手，跺跺脚。",
+       "order": [
+        "Clap",
+        "your",
+        "hands",
+        "tap",
+        "your",
+        "feet"
+       ],
+       "correct": "Clap your hands tap your feet",
+       "letters": [
+        "Clap",
+        "your",
+        "hands",
+        "tap",
+        "your",
+        "feet",
+        "boom",
+        "bell"
+       ]
+      },
+      {
+       "type": "image_choice",
+       "question": "Which word tells you to be quiet?",
+       "correct": "shh",
+       "options": [
+        {
+         "image": "🤫",
+         "value": "shh",
+         "text": "Shh"
+        },
+        {
+         "image": "📢",
+         "value": "loud",
+         "text": "Loud"
+        },
+        {
+         "image": "🎵",
+         "value": "song",
+         "text": "Song"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "phon_p1_s2",
+     "title": "Rhyme and Alliteration",
+     "titleCn": "押韵与开头音",
+     "paras": [
+      {
+       "t": "Cat, hat, sat — they rhyme.",
+       "zh": "猫、帽子、坐——它们押韵。"
+      },
+      {
+       "t": "A fat cat sits on a mat.",
+       "zh": "一只胖胖的猫坐在地垫上。"
+      },
+      {
+       "t": "Big, brown, bear — the same sound at the start.",
+       "zh": "大、棕、熊——开头是同一个音。"
+      },
+      {
+       "t": "Run, red, rabbit — listen to the first sound.",
+       "zh": "跑、红、兔子——听听第一个音。"
+      },
+      {
+       "t": "Clap the beats in my rhyme.",
+       "zh": "跟着我的韵脚拍拍手。"
+      }
+     ],
+     "quiz": [
+      {
+       "type": "image_choice",
+       "question": "Which word rhymes with cat?",
+       "correct": "hat",
+       "options": [
+        {
+         "image": "🎩",
+         "value": "hat",
+         "text": "Hat"
+        },
+        {
+         "image": "🐶",
+         "value": "dog",
+         "text": "Dog"
+        },
+        {
+         "image": "🌳",
+         "value": "tree",
+         "text": "Tree"
+        }
+       ]
+      },
+      {
+       "type": "image_choice",
+       "question": "Which word starts like big?",
+       "correct": "bear",
+       "options": [
+        {
+         "image": "🐻",
+         "value": "bear",
+         "text": "Bear"
+        },
+        {
+         "image": "🍎",
+         "value": "apple",
+         "text": "Apple"
+        },
+        {
+         "image": "🥛",
+         "value": "milk",
+         "text": "Milk"
+        }
+       ]
+      },
+      {
+       "type": "sentence_order",
+       "question": "连成句子：胖胖的猫坐在地垫上。",
+       "order": [
+        "Fat",
+        "cat",
+        "sits",
+        "on",
+        "a",
+        "mat"
+       ],
+       "correct": "Fat cat sits on a mat",
+       "letters": [
+        "Fat",
+        "cat",
+        "sits",
+        "on",
+        "a",
+        "mat",
+        "dog",
+        "run"
+       ]
+      },
+      {
+       "type": "image_choice",
+       "question": "Which animal says sss?",
+       "correct": "snake",
+       "options": [
+        {
+         "image": "🐍",
+         "value": "snake",
+         "text": "Snake"
+        },
+        {
+         "image": "🐶",
+         "value": "dog",
+         "text": "Dog"
+        },
+        {
+         "image": "🐮",
+         "value": "moo",
+         "text": "Moo"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "phon_p1_s3",
+     "title": "Blend It, Cut It",
+     "titleCn": "合成与切分",
+     "paras": [
+      {
+       "t": "Sss, sss, snake. Mmm, mmm, milk.",
+       "zh": "嘶——嘶，蛇。嗯——嗯，牛奶。"
+      },
+      {
+       "t": "Listen: I say one word very slowly. Can you guess it?",
+       "zh": "听好了：我把一个词说得很慢很慢。你能猜出来吗？"
+      },
+      {
+       "t": "Clap and cut a word in two: rain, bow. Two parts, one word.",
+       "zh": "拍着手把一个词切成两半：rain、bow。两部分，一个词。"
+      },
+      {
+       "t": "First sound, middle sound, last sound. Now push them together.",
+       "zh": "第一个音、中间的音、最后的音。现在把它们推在一起。"
+      },
+      {
+       "t": "Now you try: listen to the sounds, then say the whole word.",
+       "zh": "换你试试：听听这些音，再说整个词。"
+      }
+     ],
+     "quiz": [
+      {
+       "type": "image_choice",
+       "question": "Which sound does a snake make?",
+       "correct": "sss",
+       "options": [
+        {
+         "image": "🐍",
+         "value": "sss",
+         "text": "Sss"
+        },
+        {
+         "image": "🐶",
+         "value": "woof",
+         "text": "Woof"
+        },
+        {
+         "image": "🐮",
+         "value": "moo",
+         "text": "Moo"
+        }
+       ]
+      },
+      {
+       "type": "image_choice",
+       "question": "Which word has two parts?",
+       "correct": "rainbow",
+       "options": [
+        {
+         "image": "🌈",
+         "value": "rainbow",
+         "text": "Rainbow"
+        },
+        {
+         "image": "☀️",
+         "value": "sun",
+         "text": "Sun"
+        },
+        {
+         "image": "🐜",
+         "value": "ant",
+         "text": "Ant"
+        }
+       ]
+      },
+      {
+       "type": "sentence_order",
+       "question": "连成句子：把音合起来，再说整个词。",
+       "order": [
+        "Blend",
+        "the",
+        "sounds",
+        "and",
+        "say",
+        "the",
+        "word"
+       ],
+       "correct": "Blend the sounds and say the word",
+       "letters": [
+        "Blend",
+        "the",
+        "sounds",
+        "and",
+        "say",
+        "the",
+        "word",
+        "cat",
+        "snake"
+       ]
+      },
+      {
+       "type": "fill_blank",
+       "question": "Sss, sss, _____.",
+       "blank": "snake",
+       "correct": "snake",
+       "options": [
+        {
+         "text": "snake",
+         "value": "snake"
+        },
+        {
+         "text": "dog",
+         "value": "dog"
+        },
+        {
+         "text": "cup",
+         "value": "cup"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "level": 17,
+   "name": "Phase Two",
+   "nameCn": "字母与音",
+   "badge": "阶段二",
+   "theme": "letters",
+   "track": "phon",
+   "gate": "last",
+   "intro": "每课一组字母，顺序与人教式周计划一致：s a t p → i n m d → g o c k → ck e u r → h b f/ff l/ll ss。课文只用本课已教的字母拼得出词，随课学会 the、to、I、no、go 五个高频词。",
+   "nodes": [
+    {
+     "id": "phon_p2_u1",
+     "storyId": "phon_p2_s1",
+     "type": "story",
+     "x": 248,
+     "y": 56,
+     "title": "Set 1 · s a t p",
+     "titleCn": "第一组字母",
+     "emoji": "🔤",
+     "prereq": null
+    },
+    {
+     "id": "phon_p2_u2",
+     "storyId": "phon_p2_s2",
+     "type": "story",
+     "x": 92,
+     "y": 144,
+     "title": "Set 2 · i n m d",
+     "titleCn": "第二组字母",
+     "emoji": "🎩",
+     "prereq": "phon_p2_u1"
+    },
+    {
+     "id": "phon_p2_u3",
+     "storyId": "phon_p2_s3",
+     "type": "story",
+     "x": 248,
+     "y": 232,
+     "title": "Set 3 · g o c k",
+     "titleCn": "第三组字母",
+     "emoji": "🐶",
+     "prereq": "phon_p2_u2"
+    },
+    {
+     "id": "phon_p2_u4",
+     "storyId": "phon_p2_s4",
+     "type": "story",
+     "x": 92,
+     "y": 320,
+     "title": "Set 4 · ck e u r",
+     "titleCn": "第四组字母",
+     "emoji": "🥕",
+     "prereq": "phon_p2_u3"
+    },
+    {
+     "id": "phon_p2_u5",
+     "storyId": "phon_p2_s5",
+     "type": "story",
+     "x": 248,
+     "y": 408,
+     "title": "Set 5 · h b f/ff l/ll ss",
+     "titleCn": "第五组字母",
+     "emoji": "🎈",
+     "prereq": "phon_p2_u4"
+    }
+   ],
+   "stories": [
+    {
+     "id": "phon_p2_s1",
+     "title": "Set 1 · s a t p",
+     "titleCn": "第一组字母",
+     "paras": [
+      {
+       "t": "Sat, pat, tap.",
+       "zh": "坐、拍、敲。"
+      },
+      {
+       "t": "Pat sat.",
+       "zh": "帕特坐下了。"
+      },
+      {
+       "t": "Pat sat at a tap.",
+       "zh": "帕特在水龙头旁坐下了。"
+      },
+      {
+       "t": "Tap! Tap! Pat sat.",
+       "zh": "敲！敲！帕特坐下了。"
+      }
+     ],
+     "quiz": [
+      {
+       "type": "word_builder",
+       "question": "拼出单词：帕特（人名）",
+       "correct": "pat",
+       "letters": [
+        "p",
+        "a",
+        "t",
+        "s"
+       ]
+      },
+      {
+       "type": "fill_blank",
+       "question": "Pat _____",
+       "blank": "sat",
+       "correct": "sat",
+       "options": [
+        {
+         "text": "sat",
+         "value": "sat"
+        },
+        {
+         "text": "tap",
+         "value": "tap"
+        },
+        {
+         "text": "sap",
+         "value": "sap"
+        }
+       ]
+      },
+      {
+       "type": "sentence_order",
+       "question": "连词成句：帕特在水龙头旁坐下了。",
+       "order": [
+        "Pat",
+        "sat",
+        "at",
+        "a",
+        "tap"
+       ],
+       "correct": "Pat sat at a tap",
+       "letters": [
+        "Pat",
+        "sat",
+        "at",
+        "a",
+        "tap",
+        "sap",
+        "as"
+       ]
+      },
+      {
+       "type": "word_builder",
+       "question": "拼出单词：敲",
+       "correct": "tap",
+       "letters": [
+        "t",
+        "a",
+        "p",
+        "s"
+       ]
+      },
+      {
+       "type": "image_choice",
+       "question": "Which word starts with the s sound?",
+       "correct": "snake",
+       "options": [
+        {
+         "image": "🐍",
+         "value": "snake",
+         "text": "Snake"
+        },
+        {
+         "image": "🎩",
+         "value": "hat",
+         "text": "Hat"
+        },
+        {
+         "image": "🍞",
+         "value": "bread",
+         "text": "Bread"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "phon_p2_s2",
+     "title": "Set 2 · i n m d",
+     "titleCn": "第二组字母",
+     "paras": [
+      {
+       "t": "Did Dad dip it?",
+       "zh": "爸爸把它浸了一下吗？"
+      },
+      {
+       "t": "Tim sat in a pit.",
+       "zh": "蒂姆坐在坑里。"
+      },
+      {
+       "t": "It is a map. It is a mat.",
+       "zh": "那是一张地图。那是一块垫子。"
+      },
+      {
+       "t": "A sad man sat.",
+       "zh": "一个伤心的人坐下了。"
+      },
+      {
+       "t": "Mam, Dad and Sam.",
+       "zh": "妈妈、爸爸和萨姆。"
+      }
+     ],
+     "quiz": [
+      {
+       "type": "word_builder",
+       "question": "拼出单词：地图",
+       "correct": "map",
+       "letters": [
+        "m",
+        "a",
+        "p",
+        "d",
+        "n"
+       ]
+      },
+      {
+       "type": "fill_blank",
+       "question": "Tim sat _____ a pit.",
+       "blank": "in",
+       "correct": "in",
+       "options": [
+        {
+         "text": "in",
+         "value": "in"
+        },
+        {
+         "text": "an",
+         "value": "an"
+        },
+        {
+         "text": "am",
+         "value": "am"
+        }
+       ]
+      },
+      {
+       "type": "sentence_order",
+       "question": "连词成句：爸爸把它浸了一下吗？",
+       "order": [
+        "Did",
+        "Dad",
+        "dip",
+        "it"
+       ],
+       "correct": "Did Dad dip it",
+       "letters": [
+        "Did",
+        "Dad",
+        "dip",
+        "it",
+        "pat",
+        "tap"
+       ]
+      },
+      {
+       "type": "word_builder",
+       "question": "拼出单词：爸爸",
+       "correct": "dad",
+       "letters": [
+        "d",
+        "a",
+        "d",
+        "m"
+       ]
+      },
+      {
+       "type": "image_choice",
+       "question": "Which word rhymes with pin?",
+       "correct": "tin",
+       "options": [
+        {
+         "image": "🥫",
+         "value": "tin",
+         "text": "Tin"
+        },
+        {
+         "image": "🍞",
+         "value": "bread",
+         "text": "Bread"
+        },
+        {
+         "image": "🐶",
+         "value": "dog",
+         "text": "Dog"
+        }
+       ]
+      },
+      {
+       "type": "fill_blank",
+       "question": "_____ is a mat.",
+       "blank": "It",
+       "correct": "It",
+       "options": [
+        {
+         "text": "It",
+         "value": "It"
+        },
+        {
+         "text": "Is",
+         "value": "Is"
+        },
+        {
+         "text": "At",
+         "value": "At"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "phon_p2_s3",
+     "title": "Set 3 · g o c k",
+     "titleCn": "第三组字母",
+     "paras": [
+      {
+       "t": "A kid in a cap.",
+       "zh": "一个戴帽子的孩子。"
+      },
+      {
+       "t": "Cats and dogs.",
+       "zh": "猫和狗。"
+      },
+      {
+       "t": "A nap in a cot.",
+       "zh": "在婴儿床边小睡。"
+      },
+      {
+       "t": "The dog got a pot.",
+       "zh": "小狗拿到了一个罐子。"
+      },
+      {
+       "t": "A pin on a map.",
+       "zh": "地图上的一枚别针。"
+      }
+     ],
+     "quiz": [
+      {
+       "type": "word_builder",
+       "question": "拼出单词：猫",
+       "correct": "cat",
+       "letters": [
+        "c",
+        "a",
+        "t",
+        "k",
+        "g"
+       ]
+      },
+      {
+       "type": "fill_blank",
+       "question": "A kid _____ a cap.",
+       "blank": "in",
+       "correct": "in",
+       "options": [
+        {
+         "text": "in",
+         "value": "in"
+        },
+        {
+         "text": "on",
+         "value": "on"
+        },
+        {
+         "text": "an",
+         "value": "an"
+        }
+       ]
+      },
+      {
+       "type": "sentence_order",
+       "question": "连词成句：小狗拿到了一个罐子。",
+       "order": [
+        "The",
+        "dog",
+        "got",
+        "a",
+        "pot"
+       ],
+       "correct": "The dog got a pot",
+       "letters": [
+        "The",
+        "dog",
+        "got",
+        "a",
+        "pot",
+        "cat",
+        "kid"
+       ]
+      },
+      {
+       "type": "word_builder",
+       "question": "拼出单词：狗",
+       "correct": "dog",
+       "letters": [
+        "d",
+        "o",
+        "g",
+        "o",
+        "t"
+       ]
+      },
+      {
+       "type": "image_choice",
+       "question": "Which word starts with the k sound?",
+       "correct": "cap",
+       "options": [
+        {
+         "image": "🧢",
+         "value": "cap",
+         "text": "Cap"
+        },
+        {
+         "image": "🐶",
+         "value": "dog",
+         "text": "Dog"
+        },
+        {
+         "image": "🍎",
+         "value": "apple",
+         "text": "Apple"
+        }
+       ]
+      },
+      {
+       "type": "fill_blank",
+       "question": "_____ got a pot.",
+       "blank": "The",
+       "correct": "The",
+       "options": [
+        {
+         "text": "The",
+         "value": "The"
+        },
+        {
+         "text": "A",
+         "value": "A"
+        },
+        {
+         "text": "In",
+         "value": "In"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "phon_p2_s4",
+     "title": "Set 4 · ck e u r",
+     "titleCn": "第四组字母",
+     "paras": [
+      {
+       "t": "A red rug.",
+       "zh": "一块红色的地毯。"
+      },
+      {
+       "t": "Rats on a sack.",
+       "zh": "袋子上有老鼠。"
+      },
+      {
+       "t": "Get to the top.",
+       "zh": "爬到顶上去。"
+      },
+      {
+       "t": "A run in the sun.",
+       "zh": "在阳光下跑一圈。"
+      },
+      {
+       "t": "Mum and a pet rat.",
+       "zh": "妈妈和一只宠物鼠。"
+      }
+     ],
+     "quiz": [
+      {
+       "type": "word_builder",
+       "question": "拼出单词：太阳",
+       "correct": "sun",
+       "letters": [
+        "s",
+        "u",
+        "n",
+        "u",
+        "n"
+       ]
+      },
+      {
+       "type": "fill_blank",
+       "question": "Get _____ the top.",
+       "blank": "to",
+       "correct": "to",
+       "options": [
+        {
+         "text": "to",
+         "value": "to"
+        },
+        {
+         "text": "too",
+         "value": "too"
+        },
+        {
+         "text": "two",
+         "value": "two"
+        }
+       ]
+      },
+      {
+       "type": "sentence_order",
+       "question": "连词成句：在阳光下跑一圈。",
+       "order": [
+        "A",
+        "run",
+        "in",
+        "the",
+        "sun"
+       ],
+       "correct": "A run in the sun",
+       "letters": [
+        "A",
+        "run",
+        "in",
+        "the",
+        "sun",
+        "red",
+        "rug"
+       ]
+      },
+      {
+       "type": "word_builder",
+       "question": "拼出单词：地毯",
+       "correct": "rug",
+       "letters": [
+        "r",
+        "u",
+        "g",
+        "r",
+        "g"
+       ]
+      },
+      {
+       "type": "image_choice",
+       "question": "Which word ends with the ck sound?",
+       "correct": "socks",
+       "options": [
+        {
+         "image": "🧦",
+         "value": "socks",
+         "text": "Socks"
+        },
+        {
+         "image": "🐭",
+         "value": "rat",
+         "text": "Rat"
+        },
+        {
+         "image": "🌞",
+         "value": "sun",
+         "text": "Sun"
+        }
+       ]
+      },
+      {
+       "type": "fill_blank",
+       "question": "A _____ rug.",
+       "blank": "red",
+       "correct": "red",
+       "options": [
+        {
+         "text": "red",
+         "value": "red"
+        },
+        {
+         "text": "net",
+         "value": "net"
+        },
+        {
+         "text": "pet",
+         "value": "pet"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "phon_p2_s5",
+     "title": "Set 5 · h b f/ff l/ll ss",
+     "titleCn": "第五组字母",
+     "paras": [
+      {
+       "t": "A cat on a bed.",
+       "zh": "猫在床上。"
+      },
+      {
+       "t": "A hug and a kiss.",
+       "zh": "一个拥抱和一个吻。"
+      },
+      {
+       "t": "Get off the bus.",
+       "zh": "下公交车。"
+      },
+      {
+       "t": "A big fat rat.",
+       "zh": "一只又大又肥的老鼠。"
+      },
+      {
+       "t": "Pack a pen in a bag.",
+       "zh": "把钢笔装进包里。"
+      }
+     ],
+     "quiz": [
+      {
+       "type": "word_builder",
+       "question": "拼出单词：床",
+       "correct": "bed",
+       "letters": [
+        "b",
+        "e",
+        "d",
+        "d",
+        "b"
+       ]
+      },
+      {
+       "type": "fill_blank",
+       "question": "Get _____ the bus.",
+       "blank": "off",
+       "correct": "off",
+       "options": [
+        {
+         "text": "off",
+         "value": "off"
+        },
+        {
+         "text": "of",
+         "value": "of"
+        },
+        {
+         "text": "if",
+         "value": "if"
+        }
+       ]
+      },
+      {
+       "type": "sentence_order",
+       "question": "连词成句：猫在床上。",
+       "order": [
+        "A",
+        "cat",
+        "on",
+        "a",
+        "bed"
+       ],
+       "correct": "A cat on a bed",
+       "letters": [
+        "A",
+        "cat",
+        "on",
+        "a",
+        "bed",
+        "big",
+        "rat"
+       ]
+      },
+      {
+       "type": "word_builder",
+       "question": "拼出单词：大的",
+       "correct": "big",
+       "letters": [
+        "b",
+        "i",
+        "g",
+        "g"
+       ]
+      },
+      {
+       "type": "image_choice",
+       "question": "Which word ends with the ss sound?",
+       "correct": "kiss",
+       "options": [
+        {
+         "image": "💋",
+         "value": "kiss",
+         "text": "Kiss"
+        },
+        {
+         "image": "🐱",
+         "value": "cat",
+         "text": "Cat"
+        },
+        {
+         "image": "🎈",
+         "value": "ball",
+         "text": "Ball"
+        }
+       ]
+      },
+      {
+       "type": "fill_blank",
+       "question": "A _____ and a kiss.",
+       "blank": "hug",
+       "correct": "hug",
+       "options": [
+        {
+         "text": "hug",
+         "value": "hug"
+        },
+        {
+         "text": "hot",
+         "value": "hot"
+        },
+        {
+         "text": "hat",
+         "value": "hat"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

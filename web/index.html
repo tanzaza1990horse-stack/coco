@@ -7,11 +7,11 @@
   <meta name="description" content="CoCo Orange 是一个游戏化儿童英语学习演示网站：魔法地图故事闯关、神兽养成与跟读魔法。所有进度仅保存在本机浏览器。">
   <meta name="theme-color" content="#FFF5E6">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="stylesheet" href="styles.css?v=20261219-4">
-  <link rel="stylesheet" href="pets.css?v=20261219-4">
-  <link rel="stylesheet" href="magic.css?v=20261219-4">
-  <link rel="stylesheet" href="map.css?v=20261219-4">
-  <link rel="stylesheet" href="watch.css?v=20261219-4">
+  <link rel="stylesheet" href="styles.css?v=20261220-2">
+  <link rel="stylesheet" href="pets.css?v=20261220-2">
+  <link rel="stylesheet" href="magic.css?v=20261220-2">
+  <link rel="stylesheet" href="map.css?v=20261220-2">
+  <link rel="stylesheet" href="watch.css?v=20261220-2">
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -89,7 +89,7 @@
                 </div>
                 <p class="map-progress" id="mapProgress"></p>
               </div>
-              <p class="map-intro">地图分两条线路：<strong>冒险乐园</strong>七大区域、82 个关卡；<strong>人教 PEP 同步</strong>三到六年级 8 册、46 课（教材每单元一课）。两条线路都要先<strong>读故事</strong>，再做<strong>看图选词、填空、拼单词、连句子</strong>；人教线路按教材进度自由选课，<strong>不需要</strong>先通关冒险线路。每关按表现给 <strong>1~3 颗星</strong>（1 星 = 5 金币）；重玩同一关<strong>不重复得分</strong>，只有刷新更好成绩才补发差额。所有进度仅保存在本机浏览器。</p>
+              <p class="map-intro">地图分三条线路：<strong>冒险乐园</strong>七大区域、82 个关卡；<strong>人教 PEP 同步</strong>三到六年级 8 册、46 课（教材每单元一课）；<strong>拼读岛</strong>自然拼读阶段一、阶段二试点共 8 课。三条线路都要先<strong>读故事</strong>，再做<strong>看图选词、填空、拼单词、连句子</strong>；人教线路按教材进度自由选课，拼读岛按阶段顺序一课一课解锁，两者都<strong>不需要</strong>先通关冒险线路。每关按表现给 <strong>1~3 颗星</strong>（1 星 = 5 金币）；重玩同一关<strong>不重复得分</strong>，只有刷新更好成绩才补发差额。所有进度仅保存在本机浏览器。</p>
               <div class="map-tracks" id="mapTracks" role="tablist" aria-label="选择课程线路" hidden></div>
               <div class="map-tabs" id="mapTabs" role="tablist" aria-label="选择地图区域"></div>
               <div class="map-canvas" id="mapCanvas"></div>
@@ -102,6 +102,7 @@
               </div>
               <p class="map-credit">🧭 课程文本与题目改编自开源项目 <a href="https://github.com/xckevin/magic-english-buddy" target="_blank" rel="noopener">magic-english-buddy</a>（作者 xckevin，知识共享 署名-非商业性使用-相同方式共享 <strong>CC BY-NC-SA 4.0</strong> 许可），本演示站仅供非商业学习使用。</p>
               <p class="map-credit">📚 <strong>人教 PEP 同步</strong>线路只沿用人教版小学英语（三年级起点）的<strong>教材单元顺序与话题范围</strong>作为编排依据；8 册 46 课的英文故事、中文译文与全部练习均为本站原创撰写，未复制教材课文、录音、插图或习题，也不代表人民教育出版社官方内容。</p>
+              <p class="map-credit">🔤 <strong>拼读岛</strong>线路的课程骨架取自英国教育部 <a href="https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/308684/letters_and_sounds_high_quality_phonics.pdf" target="_blank" rel="noopener">Letters and Sounds: Principles and Practice of High Quality Phonics</a>（DfE/HMT，2007，<a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" target="_blank" rel="noopener">Open Government Licence v3.0</a>）：阶段一的听说训练、阶段二 Set 1–5 的字母顺序，以及官方词库与图注库的选词范围。8 课的英文故事、中文译文与全部练习均为本站原创撰写，未复制原文插图、录音或排版。</p>
               <p class="map-credit">📚 点词释义来自开源词典 <a href="https://github.com/skywind3000/ECDICT" target="_blank" rel="noopener">ECDICT</a>（作者 skywind3000，<strong>MIT</strong> 许可），已在构建时按课词筛选并配例句语境校对，随站点静态发布；🎙 读音打分使用自托管 Whisper 模型，全部在本机完成，不上传录音。</p>
             </section>
           </div>
@@ -346,18 +347,18 @@
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
   <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
 
-  <script src="voice.js?v=20261219-4" defer></script>
-  <script src="asr.js?v=20261219-4" defer></script>
-  <script src="app.js?v=20261219-4" defer></script>
-  <script src="map.js?v=20261219-4" defer></script>
-  <script src="spells.js?v=20261219-4" defer></script>
-  <script src="relics.js?v=20261219-4" defer></script>
-  <script src="pets.js?v=20261219-4" defer></script>
-  <script src="beastfx.js?v=20261219-4" defer></script>
-  <script src="beastmagic.js?v=20261219-4" defer></script>
-  <script src="spellfx.js?v=20261219-4" defer></script>
-  <script src="conjure.js?v=20261219-4" defer></script>
-  <script src="magic.js?v=20261219-4" defer></script>
-  <script src="watch.js?v=20261219-4" defer></script>
+  <script src="voice.js?v=20261220-2" defer></script>
+  <script src="asr.js?v=20261220-2" defer></script>
+  <script src="app.js?v=20261220-2" defer></script>
+  <script src="map.js?v=20261220-2" defer></script>
+  <script src="spells.js?v=20261220-2" defer></script>
+  <script src="relics.js?v=20261220-2" defer></script>
+  <script src="pets.js?v=20261220-2" defer></script>
+  <script src="beastfx.js?v=20261220-2" defer></script>
+  <script src="beastmagic.js?v=20261220-2" defer></script>
+  <script src="spellfx.js?v=20261220-2" defer></script>
+  <script src="conjure.js?v=20261220-2" defer></script>
+  <script src="magic.js?v=20261220-2" defer></script>
+  <script src="watch.js?v=20261220-2" defer></script>
 </body>
 </html>

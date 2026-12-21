@@ -3,6 +3,8 @@
    课程数据源自 magic-english-buddy（作者 xckevin，CC BY-NC-SA 4.0）
    人教 PEP 同步线路（assets/map/pepdata.json）：单元顺序对齐人教版（三年级起点）教材，
    课文、译文、题目全部由本站原创撰写，不复用教材原文、录音与插图；该线路各册不设 Boss 门槛
+   拼读岛线路（assets/map/phondata.json）：课程骨架取自 Letters and Sounds（DfE/HMT，OGL v3.0）
+   的阶段一听说训练与阶段二 Set 1–5 字母顺序，选词只用官方词库与图注库里已教字母拼得出的词
    点词释义表由 ECDICT（作者 skywind3000，MIT）离线构建，运行时不再请求外部接口
    课堂作答：题目自动朗读，答案要念对才算通过（CoCoASR）；无麦克风/模型不可用时自动退回点选
    仅本机演示数据：进度存 localStorage，不上传、无登录、无付费。
@@ -19,12 +21,14 @@
 
   let data = null;   // 冒险线路
   let pep = null;    // 人教 PEP 同步线路（缺失时自动隐藏开关）
+  let phon = null;   // 拼读岛线路（缺失时自动隐藏开关）
   let track = 'adv';
   let activeLv = 0;
   let query = '';
 
-  const allLevels = () => (data ? data.levels : []).concat(pep ? pep.levels : []);
-  const viewOf = tk => (tk === 'pep' ? (pep ? pep.levels : []) : data ? data.levels : []);
+  const levelsOf = tk => (tk === 'phon' ? (phon ? phon.levels : []) : tk === 'pep' ? (pep ? pep.levels : []) : data ? data.levels : []);
+  const allLevels = () => levelsOf('adv').concat(levelsOf('pep'), levelsOf('phon'));
+  const viewOf = tk => levelsOf(tk);
   const view = () => viewOf(track);
   const badgeOf = lv => lv.badge || `L${lv.level}`;
 
@@ -36,7 +40,7 @@
     const k = GLOSS_KEY(word);
     return gloss[k] || gloss[k.replace(/'s$/, '')] || '';
   }
-  fetch('assets/map/glossary.json?v=20261219-4')
+  fetch('assets/map/glossary.json?v=20261220-2')
     .then(r => { if (!r.ok) throw new Error('gloss http ' + r.status); return r.json(); })
     .then(j => { gloss = (j && j.w) || null; })
     .catch(e => console.warn('[coco] 词表加载失败（点词只朗读不释义）:', e));
@@ -60,23 +64,25 @@
     }
     return null;
   }
-  function bossOf(lv) { return lv.nodes.find(n => n.type === 'boss') || null; }
+  function bossOf(lv) { return lv ? lv.nodes.find(n => n.type === 'boss') || null : null; }
+  /* 跨册门槛：冒险线路认 Boss，人教线路没有 Boss 即不设门槛，拼读岛认上一阶段的最后一课 */
+  function gateNode(lv) { return lv && lv.gate === 'last' ? lv.nodes[lv.nodes.length - 1] || null : bossOf(lv); }
   function unlocked(node, lvIdx) {
     if (node.prereq) {
       const p = nodeById(node.prereq);
       return p ? best(p.id) >= 1 : true;
     }
     if (lvIdx === 0) return true;
-    const prev = bossOf(view()[lvIdx - 1]);
+    const prev = gateNode(view()[lvIdx - 1]);
     return prev ? best(prev.id) >= 1 : true;
   }
   function storyOf(lv, id) { return lv.stories.find(s => s.id === id) || null; }
   function levelStars(lv) { return lv.nodes.reduce((a, n) => a + best(n.id), 0); }
   function levelDone(lv) { return lv.nodes.filter(n => best(n.id) >= 1).length; }
-  // 区域解锁 = 上一区域 Boss 已通关（L2 首节点无跨区域 prereq，L3+ 首节点 prereq 即上区 Boss，两者同规则）
-  // 人教同步线路每册独立，不设 Boss 门槛，随时可从任意一课开始
+  // 区域解锁 = 上一区域的门槛课已通关（L2 首节点无跨区域 prereq，L3+ 首节点 prereq 即上区 Boss，两者同规则）
+  // 人教同步线路每册独立，不设门槛，随时可从任意一课开始；拼读岛按上一阶段最后一课设门槛
   function lvUnlockedFallback(lvIdx, tk) {
-    const prev = lvIdx > 0 ? bossOf(viewOf(tk || track)[lvIdx - 1]) : null;
+    const prev = lvIdx > 0 ? gateNode(viewOf(tk || track)[lvIdx - 1]) : null;
     return prev ? best(prev.id) >= 1 : true;
   }
 
@@ -111,17 +117,19 @@
   const emptyEl = $('#mapEmpty');
 
   const TRACKS = [
-    { id: 'adv', emoji: '🏰', name: '冒险乐园', nameCn: '冒险乐园' },
-    { id: 'pep', emoji: '📚', name: 'PEP Sync', nameCn: '人教 PEP 同步' },
+    { id: 'adv', emoji: '🏰', name: '冒险乐园', nameCn: '冒险乐园', short: '冒险', sub: '七大区域 · 故事闯关' },
+    { id: 'pep', emoji: '📚', name: 'PEP Sync', nameCn: '人教 PEP 同步', short: '人教', sub: '教材同步 · 一课一单元' },
+    { id: 'phon', emoji: '🔤', name: 'Phonics', nameCn: '拼读岛', short: '拼读', sub: '自然拼读 · 阶段一二试点' },
   ];
 
   function renderTracks() {
     if (!tracksEl) return;
-    if (!pep) { tracksEl.hidden = true; tracksEl.innerHTML = ''; return; }
+    const list = TRACKS.filter(t => levelsOf(t.id).length);
+    if (list.length < 2) { tracksEl.hidden = true; tracksEl.innerHTML = ''; return; }
     tracksEl.hidden = false;
     tracksEl.innerHTML = '';
-    for (const t of TRACKS) {
-      const levels = t.id === 'pep' ? pep.levels : data.levels;
+    for (const t of list) {
+      const levels = levelsOf(t.id);
       const nodes = levels.reduce((a, l) => a + l.nodes.length, 0);
       const done = levels.reduce((a, l) => a + levelDone(l), 0);
       const b = document.createElement('button');
@@ -130,7 +138,7 @@
       b.className = 'map-track' + (track === t.id ? ' is-active' : '');
       b.setAttribute('aria-selected', String(track === t.id));
       b.dataset.track = t.id;
-      b.innerHTML = `<span class="mtk-name">${t.emoji} ${t.nameCn}</span><span class="mtk-sub">${t.id === 'pep' ? '教材同步 · 一课一单元' : '七大区域 · 故事闯关'} · 已闯 ${done}/${nodes}</span>`;
+      b.innerHTML = `<span class="mtk-name">${t.emoji} ${t.nameCn}</span><span class="mtk-sub">${t.sub} · 已闯 ${done}/${nodes}</span>`;
       b.addEventListener('click', () => {
         if (track === t.id) return;
         br().sfx && br().sfx.click();
@@ -155,7 +163,9 @@
       b.addEventListener('click', () => {
         if (!open) {
           const prev = view()[i - 1];
-          br().toast && br().toast(`🔒 先通关 ${badgeOf(prev)} 的守护 Boss（👑），${lv.nameCn}才会开放`);
+          const last = prev && prev.nodes[prev.nodes.length - 1];
+          const what = prev && prev.gate === 'last' ? `最后一课（${(last && last.titleCn) || ''}）` : '守护 Boss（👑）';
+          br().toast && br().toast(`🔒 先通关 ${badgeOf(prev)} 的${what}，${lv.nameCn}才会开放`);
           return;
         }
         activeLv = i; render();
@@ -252,11 +262,12 @@
     const total = lvs.reduce((a, l) => a + l.nodes.length, 0);
     const done = lvs.reduce((a, l) => a + levelDone(l), 0);
     const stars = lvs.reduce((a, l) => a + levelStars(l), 0);
-    const other = track === 'pep' ? (data ? data.levels : []) : (pep ? pep.levels : []);
-    const otherDone = other.reduce((a, l) => a + levelDone(l), 0);
-    const otherTotal = other.reduce((a, l) => a + l.nodes.length, 0);
+    const others = TRACKS.filter(t => t.id !== track && levelsOf(t.id).length).map(t => {
+      const ls = levelsOf(t.id);
+      return `${t.short}线路 ${ls.reduce((a, l) => a + levelDone(l), 0)}/${ls.reduce((a, l) => a + l.nodes.length, 0)}`;
+    }).join(' · ');
     $('#mapProgress').innerHTML = `已闯 <strong>${done}</strong>/${total} 关 · 累计 <strong>★${stars}</strong>/${total * 3}`
-      + (otherTotal ? ` · ${track === 'pep' ? '冒险' : '人教'}线路 ${otherDone}/${otherTotal}` : '');
+      + (others ? ` · ${others}` : '');
   }
 
   function render() {
@@ -860,7 +871,7 @@
 
   /* ---------------- 搜索联动 ---------------- */
   function findHit(low) {
-    const pairs = [['adv', viewOf('adv')], ['pep', viewOf('pep')]];
+    const pairs = TRACKS.map(t => [t.id, levelsOf(t.id)]).filter(([, lvs]) => lvs.length);
     for (const [tk, lvs] of pairs) {
       const idx = lvs.findIndex((lv, i) => (tk === 'pep' || lvUnlockedFallback(i, tk)) && lv.nodes.some(n => nodeMatches(n, lv, low)));
       if (idx >= 0) return { track: tk, idx };
@@ -896,16 +907,21 @@
     activeLv = idx;
   }
 
+  /* 可选线路加载失败就整条隐藏，不连累冒险线路 */
+  const loadTrack = (url, label) => fetch(url)
+    .then(r => { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+    .catch(e => { console.warn(`[coco] ${label}加载失败，该线路暂时隐藏:`, e); return null; });
+
   Promise.all([
-    fetch('assets/map/mapdata.json?v=20261219-4')
+    fetch('assets/map/mapdata.json?v=20261220-2')
       .then(r => { if (!r.ok) throw new Error('map http ' + r.status); return r.json(); }),
-    fetch('assets/map/pepdata.json?v=20261219-4')
-      .then(r => { if (!r.ok) throw new Error('pep http ' + r.status); return r.json(); })
-      .catch(e => { console.warn('[coco] 人教 PEP 同步线路加载失败，仅保留冒险线路:', e); return null; }),
+    loadTrack('assets/map/pepdata.json?v=20261220-2', '人教 PEP 同步线路'),
+    loadTrack('assets/map/phondata.json?v=20261220-2', '拼读岛线路'),
   ])
-    .then(([d, p]) => {
+    .then(([d, p, h]) => {
       data = d;
       pep = p && Array.isArray(p.levels) && p.levels.length ? p : null;
+      phon = h && Array.isArray(h.levels) && h.levels.length ? h : null;
       pickFrontier();
       window.CoCoMap = { filter, click: on => { forceClick = !!on; } };
       render();

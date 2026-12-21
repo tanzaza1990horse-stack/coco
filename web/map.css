@@ -181,8 +181,9 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-/* 人教线路一课一名，单元名偏长（如「艺术展是什么时候」），允许折两行而不是截断 */
-.map-canvas[data-track="pep"] .mn-cap { max-width: 96px; white-space: normal; line-height: 1.15; overflow: visible; }
+/* 人教线路一课一名、拼读岛一课一组字母，名称偏长（如「Set 5 · h b f/ff l/ll ss」），允许折两行而不是截断 */
+.map-canvas[data-track="pep"] .mn-cap,
+.map-canvas[data-track="phon"] .mn-cap { max-width: 96px; white-space: normal; line-height: 1.15; overflow: visible; }
 
 @keyframes mapPulse {
   0%, 100% { box-shadow: 0 6px 14px rgba(122, 74, 34, .22), 0 0 0 0 rgba(255, 159, 28, .45); }
@@ -410,9 +411,12 @@
 
 @media (max-width: 640px) {
   .map-section { padding: 18px 14px; }
+  /* 三条线路时进度行很长，窄屏必须允许换行，否则会顶出横向滚动 */
+  .map-progress { white-space: normal; }
   .mn-cap { display: none; }
-  /* 人教线路一课一单元，窄屏也要看得见是哪一课 */
-  .map-canvas[data-track="pep"] .mn-cap { display: block; max-width: 84px; font-size: .68rem; }
+  /* 人教线路一课一单元、拼读岛一课一组字母，窄屏也要看得见是哪一课 */
+  .map-canvas[data-track="pep"] .mn-cap,
+  .map-canvas[data-track="phon"] .mn-cap { display: block; max-width: 84px; font-size: .68rem; }
   .map-node { width: 64px; }
   .mn-face { width: 48px; height: 48px; font-size: 1.45rem; }
   .map-node.is-boss .mn-face { width: 58px; height: 58px; }
